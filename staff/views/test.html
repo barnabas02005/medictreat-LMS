@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Data Binding</title>
+  </head>
+  <body>
+    <div data-source="tests">
+      <div class="test-template">
+        <h3 data-bind="test_name"></h3>
+        <p data-bind="price"></p>
+
+        <div data-source="booked_tests">
+          <p>Booked Test ID: <span data-bind="id"></span></p>
+          <p>Patient ID: <span data-bind="patient_id"></span></p>
+        </div>
+
+        <p data-bind="date_added"></p>
+      </div>
+    </div>
+
+    <script src="../assets/js/populate.js"></script>
+    <script>
+      populateData("[data-source='tests']", "../api/lab_tests.php");
+    </script>
+  </body>
+</html>

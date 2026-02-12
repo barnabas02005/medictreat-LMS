@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Template Example</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .container {
+        margin-bottom: 40px;
+        border: 1px solid #eee;
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      .template-item {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        /* opacity: 0; Start hidden for fade-in effect */
+      }
+
+      .nested-item {
+        margin-left: 20px;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-left: 3px solid #ddd;
+        margin-top: 10px;
+      }
+
+      /* Skeleton loader styles */
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+      }
+
+      @keyframes loading {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>TEMPLATE 1 - Users</h2>
+      <div
+        class="template-item template-pop skeleton"
+        data-source="../api/users.php"
+      >
+        <h2 data-bind="fullname" class="skeleton">Loading name...</h2>
+        <p data-bind="mobilenumber" class="skeleton">Loading email...</p>
+        <p data-bind="patient_id" class="skeleton">Loading role...</p>
+
+        <!-- Nested template example -->
+        <!-- <div class="nested-item skeleton" data-source="../api/user_posts.php">
+          <h4 data-bind="title" class="skeleton">Loading post title...</h4>
+          <p data-bind="content" class="skeleton">Loading post content...</p>
+          <small
+            >Posted:
+            <span data-bind="date" class="skeleton"
+              >Loading date...</span
+            ></small
+          >
+        </div> -->
+      </div>
+    </div>
+
+    <div class="container">
+      <h2>TEMPLATE 2 - Lab Tests</h2>
+      <div
+        class="template-item booked_test skeleton"
+        data-source="../api/test_type.php"
+      >
+        <h3 data-bind="type" class="skeleton">Loading test type...</h3>
+        <p>
+          Status:
+          <span data-bind="status" class="skeleton">Loading status...</span>
+        </p>
+
+        <!-- Nested template example -->
+        <div
+          class="nested-item"
+          data-source="../api/test_list.php?type_id={id}"
+        >
+          <h4 data-category="test_name" class="skeleton">Loading result...</h4>
+          <p data-bind="status" class="skeleton">Loading value...</p>
+          <p>
+            Price:
+            <span data-bind="type" class="skeleton">Loading range...</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load our improved script -->
+    <script src="populateData.js"></script>
+  </body>
+</html>

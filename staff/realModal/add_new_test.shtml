@@ -1,0 +1,118 @@
+<div class="real-modal-content form-modal">
+  <div class="form_steps" id="formstepParentAddTest">
+    <form action id="addNewTest" method="post" autocomplete="off">
+      <div class="major_text company" style="--delay: 0.3s">
+        <div class="close-modal">
+          <button type="button" class="close-rl-modal cls-rlmodal-btn">
+            <!-- Title: “Close Md SVG Vector”
+            Author: “krystonschwarzex“— https://www.svgrepo.com/author/krystonschwarze/
+            Source: “svgrepo.com“— https://www.svgrepo.com/
+            License: “CC Attribution License”— https://www.svgrepo.com/page/licensing/#CC%20Attribution
+				  -->
+            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Menu / Close_MD">
+                <path
+                  id="Vector"
+                  d="M18 18L12 12M12 12L6 6M12 12L18 6M12 12L6 18"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <span class="normal">Add New Test</span>
+      </div>
+
+      <!-- form steps starts here -->
+      <div
+        class="form-step active"
+        id="form1"
+        data-indication="Test type"
+        data-step="1">
+        <div class="tagline_txt" style="--delay: 0.4s">
+          <span>🗂️ Choose a test type—this helps categorize your test and
+            ensures it’s set up correctly!</span>
+        </div>
+        <div class="input-boxes">
+          <div class="input_box" style="--delay: 0.6s">
+            <label class="custom-checkbox" clone-element>
+              <input allow-dataset-update type="checkbox" name="testType[]"
+                value
+                data-mandatory data-rl-value="test_type_type"
+                data-bind="test_type_id" />
+              <div class="test_name_price">
+                <div class="test-name-li">
+                  <span class="label-text"
+                    placeholder-data>{{test_type_type}}</span>
+                </div>
+              </div>
+            </label>
+          </div>
+          <div class="input_box" style="--delay: 0.9s">
+            <button type="button" onclick="nextStep(this)">Continue</button>
+          </div>
+        </div>
+      </div>
+      <div
+        class="form-step"
+        id="form2"
+        data-indication="Test name"
+        data-step="2">
+        <div class="tagline_txt" style="--delay: 0.4s">
+          <span>🧪 Give your test a name—it’s how patients and staff will
+            recognize and find it easily!</span>
+        </div>
+        <div class="input-boxes">
+          <div class="input_box" style="--delay: 0.6s">
+            <input
+              type="test"
+              id="testname"
+              name="testname"
+              placeholder="Enter test name (e.g., FBC, HEPATITS C)"
+              data-mandatory />
+          </div>
+          <div class="input_box" style="--delay: 0.9s">
+            <button type="button" onclick="nextStep(this)">
+              Continue
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="form-step"
+        id="form3"
+        data-indication="Pricing"
+        data-step="3">
+        <div class="tagline_txt" style="--delay: 0.4s">
+          <span>💰 Set your test price—this helps patients understand the cost
+            and lets you manage billing easily!</span>
+        </div>
+        <div class="input-boxes">
+          <div class="input_box" style="--delay: 0.6s">
+            <input
+              type="number"
+              id="pricing"
+              name="pricing"
+              placeholder="Enter test Price"
+              data-mandatory />
+          </div>
+          <div class="input_box" style="--delay: 0.9s">
+            <button data-onclick-msg-original="Create"
+              data-onclick-msg-processing="Adding Test..." id="finishBtn">
+              Add Test
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- form steps ends here -->
+      <div class="form_indication_slider add_new_test"
+        id="formIndicationSlider"></div>
+    </form>
+  </div>
+</div>

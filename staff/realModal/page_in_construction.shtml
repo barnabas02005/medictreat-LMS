@@ -1,0 +1,29 @@
+<div class="real-modal-content"
+  style="backdrop-filter: initial;">
+  <div class="page_under_construction">
+    <div class="puc_content">
+      <div class="bg-img">
+        <div class="overlay-content"></div>
+        <img src="../assets/img/buildset/construction.jpg"
+          alt="Construction_site">
+      </div>
+      <div class="puc_txt_content">
+        <div class="puc-page-title">
+          Under Construction
+        </div>
+        <div class="puc-page-msg">
+          <p>We're working hard to build something amazing! This page is
+            currently under construction and is expected, God willing, to be
+            live soon.</p>
+          <p>Thank you for your patience as we put the finishing touches on our
+            website.</p>
+        </div>
+        <div class="puc_action">
+          <div class="puc_button">
+            <button class="close-rl-modal">Back to Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

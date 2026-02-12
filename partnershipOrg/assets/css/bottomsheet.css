@@ -1,0 +1,104 @@
+.bottom-sheet-wrapper {
+  height: 100%;
+  z-index: 99999;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.bottom-sheet-wrapper .bottom-sheet-cnt-container {
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  /* background: var(--completed); */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bottom-sheet-cnt-container .btsheet_cnt_place {
+  width: 100%;
+  height: auto;
+}
+.bottom-sheet-cnt-container ul {
+  list-style: none;
+  width: 100%;
+  height: auto;
+  background: var(--bg-white);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.btsheet_cnt_place ul li {
+  width: 100%;
+  height: auto;
+  padding: 0.6rem 0.6rem;
+  /* background: var(--bg-white); */
+  /* border-radius: 8px; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  border-top: 1px solid var(--off-white);
+  cursor: pointer;
+}
+.btsheet_cnt_place ul li:hover {
+}
+.btsheet_cnt_place ul li:nth-child(1) {
+  border: none;
+}
+.btsheet_cnt_place ul li .btsheet_cnt_icon {
+  padding: 0.98rem;
+  width: 20%;
+  /* background: var(--off-white); */
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btsheet_cnt_place ul li .btsheet_cnt_icon svg {
+  position: absolute;
+  height: 80%;
+  width: 80%;
+  stroke: var(--svg-icon-light);
+}
+.btsheet_cnt_place ul li .btsheet_cnt_txt {
+  width: 50%;
+  height: auto;
+  white-space: nowrap;
+}
+.btsheet_cnt_txt span {
+  font-size: 0.94rem;
+  color: var(--svg-icon-light);
+  font-weight: 400;
+}
+.bottom-sheet-cnt-container .cancel_btn {
+  width: 100%;
+  height: auto;
+}
+.bottom-sheet-cnt-container .cancel_btn li {
+  width: 100%;
+  height: auto;
+  padding: 0.6rem 0.4rem;
+  background: var(--bg-white);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--theme-red-light);
+  font-size: 1rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+@media (min-width: 500px) {
+  .bottom-sheet-wrapper .bottom-sheet-cnt-container {
+    width: 90%;
+  }
+}

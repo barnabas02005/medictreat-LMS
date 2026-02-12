@@ -1,0 +1,86 @@
+/* General container styling */
+section {
+  margin: 20px;
+}
+
+/* Skeleton loader styling */
+.skeleton-loader {
+  animation: pulse 1.5s infinite;
+  background: #f0f0f0;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+@keyframes pulse {
+  0% {
+    background-color: #f0f0f0;
+  }
+  50% {
+    background-color: #e0e0e0;
+  }
+  100% {
+    background-color: #f0f0f0;
+  }
+}
+
+/* Card view specific styling */
+.card {
+  width: 250px;
+  border: 1px solid #ddd;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 15px;
+}
+.card .img-placeholder {
+  width: 100%;
+  height: 150px;
+  background: #ddd;
+  margin-bottom: 10px;
+}
+.action-btn {
+  margin-top: 10px;
+  padding: 5px 15px;
+  cursor: pointer;
+  border: none;
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* List view specific styling */
+.list {
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+}
+.list h4 {
+  margin: 0;
+  font-size: 1.2em;
+}
+.list p {
+  margin: 5px 0 0 0;
+  color: #555;
+}
+
+/* Tabs view specific styling */
+.tab {
+  border: 1px solid #ddd;
+  margin-bottom: 10px;
+}
+.tab-header {
+  background: #007bff;
+  color: #fff;
+  padding: 10px;
+  cursor: pointer;
+}
+.tab-content {
+  padding: 10px;
+  display: none; /* Initially hide content */
+}
+
+/* Optional: Simple toggle behavior for tabs */
+.tab.active .tab-content {
+  display: block;
+}

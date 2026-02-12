@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | Staff Dashboard</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/cards.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/cards.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+    <link rel="preload" href="../assets/css/tab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/tab.css" />
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      async function checkUserAuthen() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+          if (!userManager.isRoleExisting()) {
+            window.location.href = `../views/assignRole.html?reason=Noroleassigned`;
+          }
+        }
+      }
+
+      const isFetched = await userManager.fetchUserData();
+
+      if (!isFetched) {
+        window.location.href = `../views/signin.html`;
+        console.log("Failed to fetch user data.");
+      }
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        userManager.logout();
+      });
+
+      setInterval(() => {
+        checkUserAuthen();
+      }, 3000);
+    </script>
+  </head>
+
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac">
+          <!--- GOD IS GOOD ALL THE TIME, I CHOOSE RIGHTEOUSNESS-->
+          <section id="three" data-role="1,2,3">
+            <div class="section_details">
+              <div class="head">
+                <span>🔬 Test Management</span>
+              </div>
+              <div class="description">
+                <span>Workspace – Manage and Process Tests & Test
+                  Requests</span>
+              </div>
+            </div>
+            <div class="cards">
+              <div
+                class="card-action"
+                data-role="1,2,3"
+                onclick="loadModalContent(document.getElementById('createTestType'), true);">
+                <div class="left">
+                  <div class="media_show">
+                    <!-- Title: “Setting 5 SVG Vector”
+                      Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M19 22V11"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M19 7V2"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M12 22V17"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M12 13V2"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M5 22V11"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M5 7V2"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M3 11H7"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M17 11H21"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M10 13H14"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="right">
+                  <div class="up">
+                    <div class="task_title">
+                      <span>Set Up Test Categories</span>
+                    </div>
+                    <div class="down">
+                      <div class="task_description">
+                        Set up and categorize different laboratory tests based
+                        on their specialization, and requirements.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="card-action"
+                data-role="1,2,3"
+                onclick="loadModalContent(document.getElementById('addNewTest'), true);">
+                <div class="left">
+                  <div class="media_show">
+                    <!-- Title: “Additem SVG Vector”
+                      Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M8 16H5.43C3.14 16 2 14.86 2 12.57V5.43C2 3.14 3.14 2 5.43 2H10C12.29 2 13.43 3.14 13.43 5.43"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M18.57 22H14C11.71 22 10.57 20.86 10.57 18.57V11.43C10.57 9.14 11.71 8 14 8H18.57C20.86 8 22 9.14 22 11.43V18.57C22 20.86 20.86 22 18.57 22Z"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M14.87 15H18.13"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M16.5 16.6301V13.3701"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="right">
+                  <div class="up">
+                    <div class="task_title">
+                      <span>Add a New Test</span>
+                    </div>
+                    <div class="down">
+                      <div class="task_description">
+                        Add a new laboratory test by entering details such as
+                        name, category, cost, and procedures.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="card-action"
+                data-role="3"
+                onclick="loadModalContent(document.getElementById('pageConstrcution'), true);">
+                <div class="left">
+                  <div class="media_show">
+                    <!-- Title: “Edit SVG Vector”
+                      Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M11 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22H15C20 22 22 20 22 15V13"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M16.04 3.02001L8.16 10.9C7.86 11.2 7.56 11.79 7.5 12.22L7.07 15.23C6.91 16.32 7.68 17.08 8.77 16.93L11.78 16.5C12.2 16.44 12.79 16.14 13.1 15.84L20.98 7.96001C22.34 6.60001 22.98 5.02001 20.98 3.02001C18.98 1.02001 17.4 1.66001 16.04 3.02001Z"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M14.91 4.1499C15.58 6.5399 17.45 8.4099 19.85 9.0899"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="right">
+                  <div class="up">
+                    <div class="task_title">
+                      <span>Manage Test</span>
+                    </div>
+                    <div class="down">
+                      <div class="task_description">
+                        Oversee, update, and maintain the list of available
+                        laboratory tests, ensuring accuracy and compliance.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="three">
+            <div class="section_details">
+              <div class="head">
+                <span>📋 Patient Test Orders</span>
+              </div>
+              <div class="description">
+                <span>Test Orders – Manage and Process Patient Requests</span>
+              </div>
+            </div>
+            <div class="list-view test">
+              <div class="title">
+                <span>Pending Test</span>
+              </div>
+
+              <div
+                class="all-listings"
+                allow-data-size
+                id="appointmentReviewList"
+                data-source="../api/dataQuery.php"
+                data-query='{
+              "queryBuilder": {
+                  "table": {"name": "booked_test", "dbKey": "comp"},
+                  "select": ["*"],
+                  "joins": [
+                      {"type": "INNER", "table": {"name": "patient_list", "dbKey": "patient"}, "on": "patient_list.patient_id = booked_test.patient_id"},
+                      {"type": "INNER", "table": {"name": "test_list", "dbKey": "comp"}, "on": "booked_test.test_id = test_list.id"}
+                  ],
+                  "where": [
+                      {"field": "booked_test.test_paid", "operator": "!=", "value": "0"},
+                      {"field": "booked_test.status", "operator": "!=", "value": "8"}
+                  ],
+                  "groupBy": "booked_test.test_book_id",
+                  "orderBy": "booked_test.date_booked",
+                  "orderDir": "DESC"
+              }
+           }'>
+                <div class="listing" clone-element>
+                  <div class="test-view">
+                    <div class="head">
+                      <div
+                        allow-dataset-update
+                        class="avatar avatar_pimg"
+                        data-color="patient_list_gradient_color"></div>
+                      <div class="patient_name">
+                        <span placeholder-data>{{
+                          patient_list_fullname
+                          }}</span>
+                      </div>
+                      <div class="book_id">
+                        <span
+                          placeholder-data>{{booked_test_test_book_id}}</span>
+                      </div>
+                    </div>
+                    <div class="children test-list-children"
+                      data-source="../api/dataQuery.php"
+                      data-query='{
+                      "queryBuilder": {
+                          "table": {"name": "booked_test", "dbKey": "comp"},
+                          "select": ["*"],
+                          "joins": [
+                              {"type": "INNER", "table": {"name": "patient_list", "dbKey": "patient"}, "on": "patient_list.patient_id = booked_test.patient_id"},
+                              {"type": "INNER", "table": {"name": "test_list", "dbKey": "comp"}, "on": "booked_test.test_id = test_list.id"}
+                          ],
+                          "where": [
+                              {"field": "patient_list.patient_id", "operator": "=", "value": "{{patient_list_patient_id}}"},
+                              {"field": "booked_test.test_book_id", "operator": "=", "value": "{{booked_test_test_book_id}}"}
+                          ]
+                      }
+                  }'>
+                      <div class="test-it-title" style="width: 100%;">
+                        <span placeholder-data>Manage test request</span>
+                      </div>
+                      <div class="test-it-list" clone-element>
+                        <div class="test-it-body"
+                          style="justify-content: space-between;">
+                          <div class="test-name">
+                            <span
+                              placeholder-data>{{test_list_test_name}}</span>
+                          </div>
+                          <div class="action-button mark-complete"
+                            data-if="{{booked_test_status}} === 22">
+                            <button
+                              allow-dataset-update
+                              data-book-id="booked_test_id"
+                              onclick="MarkTestResult(event, 8)"
+                              type="button" placeholder-data>Mark as
+                              completed</button>
+                          </div>
+                          <div class="action-button mark-complete"
+                            data-else-if="{{booked_test_status}} === 8">
+                            <button
+                              allow-dataset-update
+                              data-book-id="booked_test_id"
+                              style="background: var(--completed);color: var(--bg-white);"
+                              onclick="unMarkTestResult(event, 22)"
+                              type="button" placeholder-data>Test
+                              Completed</button>
+                          </div>
+                          <div class="action-button mark-complete"
+                            data-else-if="{{booked_test_status}} === -1">
+                            <button style="background: crimson;color: var(--bg-white);" type="button"
+                              placeholder-data>Test
+                              Canceled</button>
+                          </div>
+                          <div class="action-button mark-complete" data-else>
+                            <button style="background: grey;color: var(--bg-white);" type="button"
+                              placeholder-data>Not
+                              approved</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="foot"
+                      data-source="../api/dataQuery.php"
+                      data-query='{
+                          "queryBuilder": {
+                              "table": {"name": "balance_due", "dbKey": "comp"},
+                              "select": ["*"],
+                              "where": [
+                                  {"field": "balance_due.test_id", "operator": "=", "value": "{{booked_test_test_book_id}}"}
+                              ]
+                          }
+                      }'
+                      data-if="{{booked_test_test_paid}} == 0 || {{booked_test_test_paid}} == 2">
+                      <div class="balance_note">
+                        <span placeholder-data>Test payment of
+                          N{{balance_due_balance_due}} pending</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- REAL MODALS starts -->
+        <!--#include virtual="../includes/realmodals.html" -->
+        <!-- REAL MODALS ends -->
+
+        <!--#include virtual="../includes/rightpane.html" -->
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomtab.html" -->
+    <!--#include virtual="../includes/bottomsheet.html" -->
+
+    <!--#include virtual="../includes/footer.html" -->
+    <script defer>
+      const modalConfig = [
+        {
+          menuOpen: document.getElementById("sideBarOpen"),
+          menuClose: document.getElementById("sideBarClose"),
+          modal: document.getElementById("sideBar"),
+          shiftBodyClasses: [
+            "page_actual_content",
+            "smscrn_mobile-top-tab",
+            "bottom-tab",
+          ],
+          position: "sides_lf_T_rt",
+          modalId: "sideBar",
+        },
+        {
+          menuOpen: document.getElementById("rightSideBarOpen"),
+          menuClose: document.getElementById("rightSideBarClose"),
+          modal: document.getElementById("rightSideBar"),
+          shiftBodyClasses: ["left_page_ac"],
+          position: "sides_rt_T_lf",
+          modalId: "rightSideBar",
+        },
+        {
+          menuOpen: document.getElementById("newEntries"),
+          menuClose: document.getElementById("bottomSheetClose"),
+          modal: document.getElementById("bottomSheet"),
+          shiftBodyClasses: ["bottom-tab"],
+          position: "sides_rt_T_lf",
+          modalId: "newEntries",
+        },
+      ];
+    </script>
+    <script src="../assets/js/populate.js"></script>
+    <script src="../assets/js/updateTestStatus.js"></script>
+    <script src="../assets/js/multi_step_form.js" defer></script>
+    <script defer>
+      setTimeout(() => {
+        // validateForm();
+      }, 5000);
+    </script>
+    <script>
+      document.addEventListener("click", function (event) {
+        const submitBtn = event.target;
+        const form = submitBtn.closest("form");
+
+        if (!form || submitBtn.type !== "submit") return;
+
+        event.preventDefault();
+
+        if (form.id === "testTypeForm") {
+          handleTestTypeForm(form,submitBtn);
+        } else if (form.id === "addNewTest") {
+          handleAddNewTestForm(form, submitBtn);
+        }
+      });
+
+      function handleTestTypeForm(form, submitbtn) {
+        const labSection = form.querySelector(
+          'input[name="labsection"]:checked'
+        )?.value;
+        const testTypeName = form.querySelector("#testtype")?.value;
+
+        if (!testTypeName || testTypeName.trim() === "") {
+          alert("Please enter a test type name");
+          return;
+        }
+
+        if (!labSection) {
+          alert("Please select a lab section");
+          return;
+        }
+
+        const insertValue = {
+          queryType: "INSERT",
+          queryBuilder: {
+            table: { name: "test_type", dbKey: "comp" },
+            values: {
+              type: testTypeName,
+              lab_section: labSection,
+              status: "1",
+              date_added: getMySQLDatetime(new Date()),
+            },
+          },
+        };
+
+        fetchDataWithQuery("../api/dataQuery.php", insertValue)
+          .then((data) => {
+            if(data.message === "Insert successful.") {
+              console.log("Test type added successfully:", data);
+              submitbtn.textContent = `Test type '${testTypeName}' created`;
+            }
+            form.reset();
+          })
+          .catch((error) => console.error("Error:", error));
+      }
+
+      function handleAddNewTestForm(form, submitbtn) {
+        const testType = form.querySelector(
+          'input[name="testType[]"]:checked'
+        )?.value;
+        console.log("Test Type: ", testType);
+        const testName = form.querySelector("#testname")?.value;
+        const testPrice = form.querySelector("#pricing")?.value;
+
+        if (!testName || testName.trim() === "") {
+          alert("Please enter a test name");
+          return;
+        }
+
+        if (!testType) {
+          alert("Please select a test type");
+          return;
+        }
+
+        if (!testPrice || testPrice.trim() === "") {
+          alert("Please enter a test price");
+          return;
+        }
+
+        const insertValue = {
+          queryType: "INSERT",
+          queryBuilder: {
+            table: { name: "test_list", dbKey: "comp" },
+            values: {
+              test_type: testType,
+              test_name: testName,
+              price: testPrice,
+              status: "1",
+              date_added: getMySQLDatetime(new Date()),
+            },
+          },
+        };
+
+        fetchDataWithQuery("../api/dataQuery.php", insertValue)
+          .then((data) => {
+            if(data.message === "Insert successful.") {
+              console.log("Test added successfully:", data);
+              submitbtn.textContent = `Test '${testName}' Added`;
+            }
+            form.reset();
+          })
+          .catch((error) => console.error("Error:", error));
+      }
+
+      const allListings = document.querySelector(".all-listings");
+      document.addEventListener("click", function(event) {
+        // console.log("Event Target: ", event.target);
+        let listingElement = event.target;
+        if(listingElement.classList.contains("listing")) {
+          // console.log("? ", listingElement);
+          openLisiting(listingElement);
+        }
+      });
+
+
+      function openLisiting(list) {
+        let listChildren  = list.querySelector(".children");
+        listChildren.classList.toggle("show");
+      }
+      // function closeListing(list) {
+      //   let listChildren  = list.querySelector(".children");
+      //   listChildren.style.display = "";
+      // }
+    </script>
+  </body>
+</html>

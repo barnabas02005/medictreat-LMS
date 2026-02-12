@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | Staff Dashboard</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+    <link rel="preload" href="../assets/css/cards.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/cards.css" />
+
+    <!-- Not needed always -->
+
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      document.addEventListener("DOMContentLoaded", () => {
+        window.partnerUserId = userManager.getUser().id;
+        document.dispatchEvent(new Event("userReady"));
+      });
+      async function checkUserAuthen() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+          console.log("Roles: ", userManager.getRoles());
+        }
+      }
+
+      const isFetched = await userManager.fetchUserData();
+
+      if (!isFetched) {
+        window.location.href = `../views/signin.html`;
+        console.log("Failed to fetch user data.");
+      }
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        userManager.logout();
+      });
+
+      setInterval(() => {
+        checkUserAuthen();
+      }, 300000);
+    </script>
+  </head>
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac">
+          <section id="one" style="display: none">
+            <div class="left_sec">
+              <div class="cnt greetings">
+                <div class="greet_name">
+                  <span
+                    >Hey! 👋🏽,
+                    <span data-user="organization_name" class="the_name"></span
+                  ></span>
+                </div>
+                <div class="role">
+                  <div class="iconvg" id="logoutButton">
+                    <!-- Title: “Sun SVG Vector”
+                      Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle cx="12" cy="12" r="6" stroke-width="1.5" />
+                      <path
+                        d="M12 2V3"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M12 21V22"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M22 12L21 12"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M3 12L2 12"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M19.0708 4.92969L18.678 5.32252"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M5.32178 18.6777L4.92894 19.0706"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M19.0708 19.0703L18.678 18.6775"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M5.32178 5.32227L4.92894 4.92943"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
+                  <span>Friday, February 2nd 2025</span>
+                </div>
+              </div>
+            </div>
+            <div class="right_sec">
+              <!-- <div class="action_btn">
+              <button>
+                <span>Create Appointments</span>
+              </button>
+            </div> -->
+            </div>
+          </section>
+          <section id="three center">
+            <div class="card-wallet-details">
+              <div class="up">
+                <div class="cwll-up-left">
+                  <div class="icon greetings">
+                    <!-- Title: “Cloud Sunny SVG Vector”
+                      Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M20.2699 18.68C19.2799 19.59 17.9799 20.09 16.6299 20.08H5.53994C0.869942 19.74 0.859942 12.94 5.53994 12.6H5.58994C2.88994 5.06002 12.1199 1.34002 15.9999 6.03002V6.04002C16.6999 6.90002 17.2299 8.04002 17.4699 9.49002C18.7999 9.66002 19.8799 10.31 20.6499 11.23C22.3999 13.3 22.5499 16.68 20.2699 18.68Z"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M7.26009 13.01C6.74009 12.75 6.17009 12.61 5.59009 12.6"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M15.8501 9.92001C16.3701 9.66001 16.9401 9.52001 17.5201 9.51001"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M21.97 8.5C21.97 9.6 21.46 10.59 20.65 11.23C19.88 10.31 18.8 9.66 17.47 9.49C17.23 8.04 16.7 6.9 16 6.04V6.03C16.63 5.39 17.51 5 18.47 5C20.4 5 21.97 6.57 21.97 8.5Z"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <span class="greeting-txt">
+                    Good afternoon,
+                    <span data-user="organization_name" class="name"></span>
+                  </span>
+                </div>
+                <div class="cwll-up-right"></div>
+              </div>
+              <div class="middle">
+                <div class="cwll-middle-left">
+                  <div class="wallet_balance_title">
+                    <span class="txt"> Wallet Balance </span>
+                    <div class="icon privacy">
+                      <!-- Title: “Eye SVG Vector”
+                        Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                        Source: “svgrepo.com“— https://www.svgrepo.com/
+                        License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                      -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M15.58 12C15.58 13.98 13.98 15.58 12 15.58C10.02 15.58 8.42004 13.98 8.42004 12C8.42004 10.02 10.02 8.42004 12 8.42004C13.98 8.42004 15.58 10.02 15.58 12Z"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M12 20.27C15.53 20.27 18.82 18.19 21.11 14.59C22.01 13.18 22.01 10.81 21.11 9.39997C18.82 5.79997 15.53 3.71997 12 3.71997C8.46997 3.71997 5.17997 5.79997 2.88997 9.39997C1.98997 10.81 1.98997 13.18 2.88997 14.59C5.17997 18.19 8.46997 20.27 12 20.27Z"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="wallet_balance_amount">
+                    <span class="wallet-amount">₦45,125,88</span>
+                  </div>
+                </div>
+                <div class="cwll-middle-left"></div>
+              </div>
+              <div class="down">
+                <div class="cwll-down-up">
+                  <div class="cwll-action">
+                    <div class="icon action-wallet">
+                      <!-- Title: “Arrow Up SVG Vector”
+                        Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                        Source: “svgrepo.com“— https://www.svgrepo.com/
+                        License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                      -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M18.0701 9.57L12.0001 3.5L5.93005 9.57"
+                          stroke-width="1.5"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M12 20.4999V3.66992"
+                          stroke-width="1.5"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <span class="txt">Withdraw</span>
+                  </div>
+                  <div class="cwll-action">
+                    <div class="icon action-wallet">
+                      <!-- Title: “Wallet 1 SVG Vector”
+                        Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                        Source: “svgrepo.com“— https://www.svgrepo.com/
+                        License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                      -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M12.66 2.51814L12.63 2.58814L9.72996 9.31814H6.87996C6.19996 9.31814 5.54996 9.45814 4.95996 9.70814L6.70996 5.52814L6.74996 5.42814L6.81996 5.26814C6.83996 5.20814 6.85996 5.14814 6.88996 5.09814C8.19996 2.06814 9.67996 1.37814 12.66 2.51814Z"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M18.05 9.51807C17.6 9.37807 17.12 9.31807 16.64 9.31807H9.72998L12.63 2.58807L12.66 2.51807C12.81 2.56807 12.95 2.63807 13.1 2.69807L15.31 3.62807C16.54 4.13807 17.4 4.66807 17.92 5.30807C18.02 5.42807 18.1 5.53807 18.17 5.66807C18.26 5.80807 18.33 5.94807 18.37 6.09807C18.41 6.18807 18.44 6.27807 18.46 6.35807C18.73 7.19807 18.57 8.22807 18.05 9.51807Z"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M21.5217 14.1984V16.1484C21.5217 16.3484 21.5117 16.5484 21.5017 16.7484C21.3117 20.2384 19.3617 21.9984 15.6617 21.9984H7.86172C7.62172 21.9984 7.38172 21.9784 7.15172 21.9484C3.97172 21.7384 2.27172 20.0384 2.06172 16.8584C2.03172 16.6284 2.01172 16.3884 2.01172 16.1484V14.1984C2.01172 12.1884 3.23172 10.4584 4.97172 9.70836C5.57172 9.45836 6.21172 9.31836 6.89172 9.31836H16.6517C17.1417 9.31836 17.6217 9.38836 18.0617 9.51836C20.0517 10.1284 21.5217 11.9884 21.5217 14.1984Z"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.71 5.52808L4.96 9.70808C3.22 10.4581 2 12.1881 2 14.1981V11.2681C2 8.42808 4.02 6.05808 6.71 5.52808Z"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M21.5186 11.2677V14.1977C21.5186 11.9977 20.0586 10.1277 18.0586 9.52766C18.5786 8.22766 18.7286 7.20766 18.4786 6.35766C18.4586 6.26766 18.4286 6.17766 18.3886 6.09766C20.2486 7.05766 21.5186 9.02766 21.5186 11.2677Z"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <span class="txt">Earnings</span>
+                  </div>
+                </div>
+                <div class="cwll-down-down"></div>
+              </div>
+            </div>
+          </section>
+          <section id="three">
+            <div class="cards">
+              <div class="card-box">
+                <div class="card-box-top">
+                  <div class="icon referrals">
+                    <!-- Title: “User Tag SVG Vector”
+                      Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M18 18.86H17.24C16.44 18.86 15.68 19.17 15.12 19.73L13.41 21.42C12.63 22.19 11.36 22.19 10.58 21.42L8.87 19.73C8.31 19.17 7.54 18.86 6.75 18.86H6C4.34 18.86 3 17.53 3 15.89V4.97998C3 3.33998 4.34 2.01001 6 2.01001H18C19.66 2.01001 21 3.33998 21 4.97998V15.89C21 17.52 19.66 18.86 18 18.86Z"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M11.9999 10.0001C13.2868 10.0001 14.33 8.95687 14.33 7.67004C14.33 6.38322 13.2868 5.34009 11.9999 5.34009C10.7131 5.34009 9.66992 6.38322 9.66992 7.67004C9.66992 8.95687 10.7131 10.0001 11.9999 10.0001Z"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16 15.6601C16 13.8601 14.21 12.4001 12 12.4001C9.79 12.4001 8 13.8601 8 15.6601"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-box-down">
+                  <div class="left">
+                    <div class="cbox-dwn-lft-up">30</div>
+                    <div class="cbox-dwn-lft-down">Referrals</div>
+                  </div>
+                  <div class="right">
+                    <span class="action">See more</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-box">
+                <div class="card-box-top">
+                  <div class="icon earning-summary">
+                    <!-- Title: “Dollar Circle SVG Vector”
+                      Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M8.67188 14.3298C8.67188 15.6198 9.66188 16.6598 10.8919 16.6598H13.4019C14.4719 16.6598 15.3419 15.7498 15.3419 14.6298C15.3419 13.4098 14.8119 12.9798 14.0219 12.6998L9.99187 11.2998C9.20187 11.0198 8.67188 10.5898 8.67188 9.36984C8.67188 8.24984 9.54187 7.33984 10.6119 7.33984H13.1219C14.3519 7.33984 15.3419 8.37984 15.3419 9.66984"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 6V18"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-box-down">
+                  <div class="left">
+                    <div class="cbox-dwn-lft-up">₦60,000</div>
+                    <div class="cbox-dwn-lft-down">Total Earnings</div>
+                  </div>
+                  <div class="right">
+                    <span class="action">See more</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="three">
+            
+            <!-- <div id="card-view">
+              <div class="template skeleton-loader card">
+                <h3 data-field="patient_list_fullname">
+                  Loading Patient name...
+                </h3>
+                <p data-field="booked_test_test_book_id">Loading book id...</p>
+                <p data-field="test_list_test_name">Loading test name...</p>
+                <p data-field="patient_list_gender">Loading patient name...</p>
+                <p data-field="test_list_status">Loading test status...</p>
+                <button class="action-btn">Save / Delete</button>
+              </div>
+            </div> -->
+          </section>
+        </div>
+
+        <!-- REAL MODALS starts -->
+        <!--#include virtual="../includes/realmodals.html" -->
+        <!-- REAL MODALS ends -->
+
+        <!--#include virtual="../includes/rightpane.html" -->
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomsheet.html" -->
+    <!--#include virtual="../includes/bottomtab.html" -->
+
+    <!--#include virtual="../includes/footer.html" -->
+    <script defer>
+      const modalConfig = [
+        {
+          menuOpen: document.getElementById("sideBarOpen"),
+          menuClose: document.getElementById("sideBarClose"),
+          modal: document.getElementById("sideBar"),
+          shiftBodyClasses: [
+            "page_actual_content",
+            "smscrn_mobile-top-tab",
+            "bottom-tab",
+          ],
+          position: "sides_lf_T_rt",
+          modalId: "sideBar",
+        },
+        {
+          menuOpen: document.getElementById("rightSideBarOpen"),
+          menuClose: document.getElementById("rightSideBar"),
+          modal: document.getElementById("rightSideBar"),
+          shiftBodyClasses: ["left_page_ac"],
+          position: "sides_rt_T_lf",
+          modalId: "rightSideBar",
+        },
+        {
+          menuOpen: document.getElementById("newEntries"),
+          menuClose: document.getElementById("bottomSheetClose"),
+          modal: document.getElementById("bottomSheet"),
+          shiftBodyClasses: ["bottom-tab"],
+          position: "sides_rt_T_lf",
+          modalId: "newEntries",
+        },
+      ];
+    </script>
+    <script src="../assets/js/populate.js"></script>
+    <script defer>
+      // To load data without any query parameters:
+
+      document.addEventListener("userReady", () => {
+        const fetch_referal_details_whereClause = {
+          "booked_test.refer_id": {
+            operator: "=",
+            value: `${window.partnerUserId}`,
+          },
+          // "booked_test.id": {
+          //   operator: ">=",
+          //   value: "4",
+          // },
+        };
+
+        populateData("../phpHelper/fetch_referal.php", "card-view", {
+          where: fetch_referal_details_whereClause,
+        });
+      });
+    </script>
+  </body>
+</html>

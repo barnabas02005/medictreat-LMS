@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | New Entries</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/form.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/form.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+    <link rel="preload" href="../assets/css/tab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/tab.css" />
+  </head>
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac form-entries">
+          <div class="chosen_element">
+            <ul>
+              <li>
+                <span class="txt">Blood test</span>
+                <div class="icon_cancel">
+                  <!-- Title: “Close Md SVG Vector”
+                    Author: “krystonschwarzex“— https://www.svgrepo.com/author/krystonschwarze/
+                    Source: “svgrepo.com“— https://www.svgrepo.com/
+                    License: “CC Attribution License”— https://www.svgrepo.com/page/licensing/#CC%20Attribution
+                  -->
+                  <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <g id="Menu / Close_MD">
+                      <path
+                        id="Vector"
+                        d="M18 18L12 12M12 12L6 6M12 12L18 6M12 12L6 18"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form_steps" id="formstepParent">
+            <form
+              action=""
+              id="bookTestForm"
+              method="post"
+              autocomplete="off"
+            >
+              <!-- <div class="major_text" style="--delay: 0.3s">
+                <span>Create Appointement</span>
+              </div> -->
+
+              <!-- form steps starts here -->
+              <div
+                class="form-step active"
+                id="form1"
+                data-indication="Select Test"
+                data-step="1"
+              >
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span
+                    >🧪 Select Test(s) – Choose the test(s) the patient needs to
+                    undergo.</span
+                  >
+                </div>
+                <div class="input-boxes tabHere">
+                  <div class="tabs" style="--delay: 0.5s" shuffle-data>
+                    <button
+                      class="tab active"
+                      data-category="all"
+                      type="button"
+                    >
+                      📋 All
+                    </button>
+                    <button class="tab" data-category="blood" type="button">
+                      🩸 Blood Tests
+                    </button>
+                    <button class="tab" data-category="urine" type="button">
+                      🧪 Urine Tests
+                    </button>
+                    <button class="tab" data-category="imaging" type="button">
+                      📸 Imaging
+                    </button>
+                  </div>
+
+                  <!-- Search Bar -->
+                  <input
+                    type="text"
+                    class="tab-search"
+                    id="tabSearch"
+                    placeholder="Search for a test..."
+                    style="--delay: 0.5s"
+                  />
+                  <!-- Tab Search Not found -->
+                  <p
+                    id="notFoundMessage"
+                    style="display: none; color: red; text-align: center"
+                  >
+                    No results found.
+                  </p>
+                  <div
+                    class="input_box tab-list"
+                    id="blood"
+                    style="--delay: 0.2s"
+                  >
+                    <label class="custom-checkbox">
+                      <input
+                        id="selected_tests"
+                        type="checkbox"
+                        name="labtest[]"
+                        value="3"
+                        data-mandatory
+                        data-rl-value = "Complete Blood Count (CBC)"
+                        data-price = "1000"
+                      />
+                      <span class="label-text">Complete Blood Count (CBC)</span>
+                    </label>
+                    <label class="custom-checkbox">
+                      <input
+                        id="selected_tests"
+                        type="checkbox"
+                        name="labtest[]"
+                        value="4"
+                        data-mandatory
+                        data-rl-value = "Lipid Panel"
+                        data-price = "300"
+                      />
+                      <span class="label-text">Lipid Panel</span>
+                    </label>
+                  </div>
+
+                  <div
+                    class="input_box tab-list"
+                    id="urine"
+                    style="--delay: 0.2s"
+                  >
+                    <label class="custom-checkbox">
+                      <input
+                        id="selected_tests"
+                        type="checkbox"
+                        name="labtest[]"
+                        value="17"
+                        data-mandatory
+                        data-rl-value = "Urinalysis"
+                        data-price = "700"
+                      />
+                      <span class="label-text">Urinalysis</span>
+                    </label>
+                    <label class="custom-checkbox">
+                      <input
+                        id="selected_tests"
+                        type="checkbox"
+                        name="labtest[]"
+                        value="18"
+                        data-mandatory
+                        data-rl-value = "Urine Culture"
+                        data-price = "1000"
+                      />
+                      <span class="label-text">Urine Culture</span>
+                    </label>
+                  </div>
+
+                  <div
+                    class="input_box tab-list"
+                    id="imaging"
+                    style="--delay: 0.2s"
+                  >
+                    <label class="custom-checkbox">
+                      <input
+                        id="selected_tests"
+                        type="checkbox"
+                        name="labtest[]"
+                        value="31"
+                        data-mandatory
+                        data-rl-value = "X-Ray"
+                        data-price = "2000"
+                      />
+                      <span class="label-text">X-Ray</span>
+                    </label>
+                    <label class="custom-checkbox">
+                      <input
+                        id="selected_tests"
+                        type="checkbox"
+                        name="labtest[]"
+                        value="32"
+                        data-mandatory
+                        data-rl-value = "MRI Scan"
+                        data-price = "1000"
+                      />
+                      <span class="label-text">MRI Scan</span>
+                    </label>
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button" onclick="nextStep()">Continue</button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="form-step"
+                id="form2"
+                data-indication="Full Name"
+                data-step="2"
+              >
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span
+                    >👤 Full Name – Enter the patient's full name as per their
+                    records.</span
+                  >
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <input
+                      type="text"
+                      id="full_name"
+                      name="fullname"
+                      placeholder="Full name"
+                      data-mandatory
+                    />
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button" onclick="nextStep()">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="form-step"
+                id="form3"
+                data-indication="Gender"
+                data-step="3"
+              >
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span
+                    >🚻 Gender – Select the patient's gender for accurate
+                    record-keeping.</span
+                  >
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box radio-btn-in" style="--delay: 0.6s">
+                    <label class="form-radio-control">
+                      <input
+                        id="gender"
+                        type="radio"
+                        name="gender"
+                        value="0"
+                        data-mandatory
+                        data-rl-value = "Male"
+                      />
+                      Male
+                    </label>
+                    <label class="form-radio-control">
+                      <input
+                        id="gender"
+                        type="radio"
+                        name="gender"
+                        value="1"
+                        data-mandatory
+                        data-rl-value = "Female"
+                      />
+                      Female
+                    </label>
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button" onclick="nextStep()">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="form-step"
+                id="form4"
+                data-indication="Age"
+                data-step="4"
+              >
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span
+                    >🎂 Age – Input the patient's age to ensure proper test
+                    categorization.</span
+                  >
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <input
+                      type="number"
+                      id="age"
+                      name="age"
+                      placeholder="Age"
+                      data-mandatory
+                    />
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button" onclick="nextStep()">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="form-step"
+                id="form5"
+                data-indication="Mobile Number"
+                data-step="5"
+              >
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span
+                    >📞 Mobile Number – Provide a contact number for updates and
+                    notifications.</span
+                  >
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <input
+                      type="tel"
+                      placeholder="Mobile Number"
+                      name="mobilenumber"
+                      id="mobile_number"
+                      data-mandatory
+                    />
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button" onclick="nextStep()">Continue</button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+              class="form-step"
+              id="form6"
+              data-indication="Review & Confirm"
+              data-step="6"
+            >
+              <div class="tagline_txt" style="--delay: 0.4s">
+                <span
+                  >📝 Review & Confirm – Review and finalize the appointment
+                  entry for lab processing.</span
+                >
+              </div>
+              <div class="input-boxes">
+                <div class="input_box" style="--delay: 0.6s">
+                  <span class="test-entry-review">
+                    "The patient’s name is
+                    <span class="extract_f_input" data-key="full_name"
+                      >[Full Name]</span
+                    >, a
+                    <span class="extract_f_input" data-key="gender"
+                      >[Male/Female]</span
+                    >
+                    aged
+                    <span class="extract_f_input" data-key="age">[Age]</span>.
+                    They have been scheduled for the following test(s):
+                    <span class="extract_f_input" data-key="selected_tests"
+                      >[Selected Test(s)]</span
+                    >. Their contact number is
+                    <span class="extract_f_input" data-key="mobile_number"
+                      >[Mobile Number]</span
+                    >. Referral details: <i>from</i>
+                    <span class="extract_f_input" data-user="organization_name" data-key="referal"
+                      ></span
+                    >.
+                </div>
+                <div class="input_box" style="--delay: 1.1s">
+                  <button type="button" onclick="nextStep()">
+                    Proceed to payment
+                  </button>
+                </div>
+              </div>
+            </div>
+              
+              <div
+                class="form-step"
+                id="form7"
+                data-indication="Payment Option"
+                data-step="7"
+              >
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span
+                    >💳 Payment Details – Choose a payment option to continue
+                    the test application.</span
+                  >
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <label class="custom-checkbox">
+                      <input
+                        class="payment-method"
+                        id="payment_method"
+                        type="checkbox"
+                        name="paymentmethod"
+                        value="paynow"
+                        data-mandatory
+                      />
+                      <span class="label-cnt cash">
+                        <div class="icon">
+                          <!-- Title: “Money 3 SVG Vector”
+                            Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                            Source: “svgrepo.com“— https://www.svgrepo.com/
+                            License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                          -->
+                          <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M17 20.5H7C4 20.5 2 19 2 15.5V8.5C2 5 4 3.5 7 3.5H17C20 3.5 22 5 22 8.5V15.5C22 19 20 20.5 17 20.5Z"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M19 7H16"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M8 17H5"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <div class="txt">Pay Now</div>
+                      </span>
+                    </label>
+
+                  </div>
+                  <div class="input_box paylateroption" style="--delay: 0.8s">
+                    <div class="tagline_txt" style="--delay: 0.4s">
+                      <span
+                        >🕒 Pay Later – Payment must be completed before receiving the results.</span
+                      >
+                    </div>
+                    <label class="custom-checkbox">
+                      <input
+                        class="payment-method"
+                        id="payment_method"
+                        type="checkbox"
+                        name="paymentmethod"
+                        value="paylater"
+                        data-mandatory
+                      />
+                      <span class="label-cnt paylater">
+                        <div class="icon">
+                          <!-- Title: “Empty Wallet Time SVG Vector”
+                            Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                            Source: “svgrepo.com“— https://www.svgrepo.com/
+                            License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                          -->
+                          <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M18.04 13.55C17.62 13.96 17.38 14.55 17.44 15.18C17.53 16.26 18.52 17.05 19.6 17.05H21.5V18.24C21.5 20.31 19.81 22 17.74 22H7.64C8.47 21.27 9 20.2 9 19C9 16.79 7.21 15 5 15C4.06 15 3.19 15.33 2.5 15.88V11.51C2.5 9.44001 4.18999 7.75 6.25999 7.75H17.74C19.81 7.75 21.5 9.44001 21.5 11.51V12.95H19.48C18.92 12.95 18.41 13.17 18.04 13.55Z"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M2.5 11.5101V7.84014C2.5 6.65014 3.23 5.59009 4.34 5.17009L12.28 2.17009C13.52 1.71009 14.85 2.62012 14.85 3.95012V7.75011"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M22.5588 13.9702V16.0302C22.5588 16.5802 22.1188 17.0302 21.5588 17.0502H19.5988C18.5188 17.0502 17.5288 16.2602 17.4388 15.1802C17.3788 14.5502 17.6188 13.9602 18.0388 13.5502C18.4088 13.1702 18.9188 12.9502 19.4788 12.9502H21.5588C22.1188 12.9702 22.5588 13.4202 22.5588 13.9702Z"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M7 12H14"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M9 19C9 20.2 8.47 21.27 7.64 22C6.93 22.62 6.01 23 5 23C2.79 23 1 21.21 1 19C1 17.74 1.58 16.61 2.5 15.88C3.19 15.33 4.06 15 5 15C7.21 15 9 16.79 9 19Z"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M5.25 17.75V19.25L4 20"
+                              stroke-width="1.5"
+                              stroke-miterlimit="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <div class="txt">Pay later</div>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button id="finishBtn" type="submit">Continue</button>
+                  </div>
+
+                  <button id="payButton">Pay Now</button>
+                </div>
+              </div>
+
+
+              <!-- form steps ends here -->
+              <div
+                class="form_indication_slider"
+                id="formIndicationSlider"
+              ></div>
+            </form>
+          </div>
+        </div>
+        <!-- REAL MODALS starts -->
+        <!--#include virtual="../includes/realmodals.html" -->
+        <!-- REAL MODALS ends -->
+
+        <!--#include virtual="../includes/rightpane.html" -->
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomtab.html" -->
+    <!--#include virtual="../includes/bottomsheet.html" -->
+    <!--#include virtual="../includes/footer.html" -->
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      async function checkUserAuthen() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+        } else {
+          console.log("Failed to fetch user data.");
+        }
+      }
+
+      setInterval(() => {
+        checkUserAuthen();
+      }, 300000);
+    </script>
+    <script>
+      let minPasswordChar = 8;
+      let minMobileNumberChar = 11;
+    </script>
+    <script src="../assets/js/multi_step_form.js"></script>
+    <script>
+      const modalConfig = [
+        {
+          menuOpen: document.getElementById("sideBarOpen"),
+          menuClose: document.getElementById("sideBarClose"),
+          modal: document.getElementById("sideBar"),
+          shiftBodyClasses: [
+            "page_actual_content",
+            "smscrn_mobile-top-tab",
+            "bottom-tab",
+          ],
+          position: "sides_lf_T_rt",
+          modalId: "sideBar",
+        },
+        {
+          menuOpen: document.getElementById("rightSideBarOpen"),
+          menuClose: document.getElementById("rightSideBar"),
+          modal: document.getElementById("rightSideBar"),
+          shiftBodyClasses: ["left_page_ac"],
+          position: "sides_rt_T_lf",
+          modalId: "rightSideBar",
+        },
+        {
+          menuOpen: document.getElementById("newEntries"),
+          menuClose: document.getElementById("bottomSheetClose"),
+          modal: document.getElementById("bottomSheet"),
+          shiftBodyClasses: ["bottom-tab"],
+          position: "sides_rt_T_lf",
+          modalId: "newEntries",
+        },
+      ];
+    </script>
+    
+
+    <script src="../assets/js/tabs.js"></script>
+    <script src="../assets/js/paymentHandler.js"></script>
+    <script src="../assets/js/formDataHandler.js"></script>
+    <script src="https://js.paystack.co/v2/inline.js"></script>
+    <script src="../assets/js/paystackpay.js"></script>
+    <script>
+      document
+        .getElementById("bookTestForm")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          
+          if (window.paymentOptionChoosen === "paynow") {
+            // Payment flow already handled elsewhere
+            loadModalContent(document.getElementById('checkOut'), true);
+          } else {
+            MyApp.submitForm("bookTestForm", "../phpHelper/bookTestAppointment.php");
+          }
+        });
+
+      window.authSuccessHandler = function (data) {
+        if (data.success) {
+          if (window.paymentOptionChoosen === "paylater") {
+            document.getElementById("finishBtn").textContent = "Test booked successfully!!";
+            setTimeout(() => {
+              document.getElementById("bookTestForm").reset();
+              document.getElementById("finishBtn").textContent = "Continue";
+              window.location.href = "patientReceipt.shtml";
+            }, 3000);
+          }
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+.card-action {
+  width: 95%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-white);
+  border: 1px solid var(--off-white);
+  border-radius: 10px;
+  padding: 0.2rem 0.4rem;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.card-action .left {
+  width: auto;
+  height: auto;
+  display: flex;
+  position: relative;
+  /* background: yellow; */
+}
+.card-action .left .media_show {
+  padding: 1.3rem;
+  width: 10px;
+  /* background: var(--off-white); */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: 0.8s ease-out;
+}
+.card-action:hover .left .media_show {
+  background: var(--off-white);
+}
+.card-action .left .media_show svg {
+  position: absolute;
+  stroke: var(--text-dark);
+  height: 70%;
+  width: 70%;
+}
+.card-action .right {
+  width: auto;
+  height: auto;
+  /* background: red; */
+}
+.card-action .right .up,
+.card-action .right .down {
+  width: auto;
+  height: auto;
+}
+
+.card-action .right .up .task_title {
+  width: auto;
+  height: auto;
+}
+.task_title span {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+.card-action .right .down .task_description {
+  width: auto;
+  height: auto;
+  font-size: 0.7rem;
+  color: var(--svg-icon-light);
+}
+
+/* CARD BOX */
+.card-box {
+  width: auto;
+  height: auto;
+  padding: 0.4rem 0.6rem;
+  background: var(--bg-white);
+  border: 1px solid var(--off-white);
+  border-radius: 20px;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 20px;
+}
+.card-box .card-box-top {
+  width: 100%;
+  height: auto;
+}
+.card-box-top .icon {
+  position: relative;
+  padding: 1.4rem;
+  width: 10px;
+  background: var(--off-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-box-top .icon svg {
+  height: 70%;
+  width: 70%;
+  stroke: var(--text-dark);
+  position: absolute;
+}
+.card-box .card-box-down {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+.card-box-down .left {
+  height: auto;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+}
+.card-box-down .cbox-dwn-lft-up {
+  font-size: 1.6rem;
+  letter-spacing: 0.8px;
+  color: var(--text-dark);
+}
+.card-box-down .cbox-dwn-lft-down {
+  font-size: 0.9rem;
+  color: var(--svg-icon-light);
+}
+.card-box-down .right {
+  width: auto;
+  height: auto;
+}
+.card-box-down .action {
+  font-size: 0.7rem;
+  background: var(--off-white);
+  border-radius: 22px;
+  padding: 0.2rem 0.4rem;
+}
+
+@media (min-width: 456px) {
+}
+@media (min-width: 600px) {
+}
+@media (min-width: 700px) {
+}
+@media (min-width: 768px) {
+}
+@media (min-width: 992px) {
+}
+@media (min-width: 1024px) {
+  .card-action {
+    width: 380px;
+  }
+}
+@media (min-width: 1280px) {
+}
+@media (min-width: 1356px) {
+}
+
+@media (max-height: 500px) {
+  .page_actual_content {
+    overflow: scroll !important;
+  }
+  .all-real-modals {
+    display: none !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .card-box {
+    background: var(--bg-dark-mode);
+    border: 1px solid var(--bg-dark3-mode);
+  }
+  .card-box-top .icon {
+    background: var(--slick-dark);
+  }
+  .card-box-top .icon svg {
+    stroke: var(--text-light2);
+  }
+  .card-box-down .cbox-dwn-lft-up {
+    color: var(--text-light2);
+  }
+  .card-box-down .action {
+    background: var(--off-dark);
+    color: var(--text-light2);
+  }
+}

@@ -1,0 +1,206 @@
+<div id="rightSideBar" class="right_page_ac to_show_l">
+  <div class="up_rpa">
+    <div class="input-box search">
+      <div class="iconvg">
+        <!-- Title: “Magnifer SVG Vector”
+          Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+          Source: “svgrepo.com“— https://www.svgrepo.com/
+          License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution
+        -->
+        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11.5" cy="11.5" r="9.5" stroke-width="1.5" />
+          <path
+            d="M18.5 18.5L22 22"
+            stroke-width="1.5"
+            stroke-linecap="round" />
+        </svg>
+      </div>
+      <input
+        type="text"
+        name
+        id
+        placeholder="Search..."
+        onclick="loadModalContent(document.getElementById('pageConstrcution'), true);" />
+    </div>
+  </div>
+  <div class="body_rpa">
+    <div class="appointment_review appnt_card" data-role="3,4">
+      <div class="head">
+        <span>Appointment Review</span>
+      </div>
+      <div class="body">
+        <ul
+          allow-data-size
+          id="appointmentReviewList"
+          data-source="../api/dataQuery.php"
+          data-query='{
+          "queryBuilder": {
+              "table": {"name": "booked_test", "dbKey": "comp"},
+              "select": ["*"],
+              "joins": [
+                  {"type": "INNER", "table": {"name": "patient_list", "dbKey": "patient"}, "on": "patient_list.patient_id = booked_test.patient_id"},
+                  {"type": "INNER", "table": {"name": "test_list", "dbKey": "comp"}, "on": "booked_test.test_id = test_list.id"}
+              ],
+              "where": [
+                  {"field": "booked_test.who_entered", "operator": "!=", "value": "staff"},
+                  {"field": "booked_test.test_paid", "operator": "!=", "value": "0"},
+                  {"field": "booked_test.status", "operator": "=", "value": "1"}
+              ],
+              "groupBy": "booked_test.test_book_id",
+              "orderBy": "booked_test.date_booked",
+              "orderDir": "DESC",
+              "limit": 5
+          }
+       }'>
+          <!-- <li class="template-item" data-source="../api/booked_test_list.php">
+            <div class="top">
+              <span
+                class="skeleton-loader inLflex"
+                data-bind="patient_list_fullname"
+                ><span data-bind="patient_list_patient_id" class="test"></span
+              ></span>
+            </div>
+            <div class="bottom">
+              <span class="skeleton-loader inLflex"
+                >from ~ <span>Blessed Gold</span></span
+              >
+            </div>
+            <div class="actions">
+              <div class="btn approve">
+                <button class="skeleton-loader inLflex">
+                  <span>👍 Approve</span>
+                </button>
+              </div>
+              <div class="btn decline">
+                <button class="skeleton-loader inLflex">
+                  <span>❌ Cancel</span>
+                </button>
+              </div>
+            </div>
+          </li> -->
+          <!-- <span >aa</span> -->
+          <!-- <span data-else>ac</span> -->
+          <div class="test-list">
+            <li class="template-item" clone-element data-if="{{dataSize}} > 0">
+              <div class="appnt_card_body_head">
+                <div class="appncbh_left">
+                  <span
+                    class="patient_name skeleton-loader inLflex"
+                    data-bind="patient_list_fullname"></span>
+                  <span class="from_orgnz"><span
+                      class="from">from</span><span
+                      class="partner_name skeleton-loader inLflex"></span></span>
+                </div>
+                <div class="appncbh_right">
+                  <span
+                    class="booking_id skeleton-loader inLflex"
+                    data-bind="booked_test_test_book_id"></span>
+                </div>
+              </div>
+              <div
+                class="appnt_card_body_body"
+                data-source="../api/dataQuery.php"
+                data-query='{
+          "queryBuilder": {
+              "table": {"name": "booked_test", "dbKey": "comp"},
+              "select": ["*"],
+              "joins": [
+                  {"type": "INNER", "table": {"name": "patient_list", "dbKey": "patient"}, "on": "patient_list.patient_id = booked_test.patient_id"},
+                  {"type": "INNER", "table": {"name": "test_list", "dbKey": "comp"}, "on": "booked_test.test_id = test_list.id"}
+              ],
+              "where": [
+                  {"field": "patient_list.patient_id", "operator": "=", "value": "{{patient_list_patient_id}}"},
+                  {"field": "booked_test.test_book_id", "operator": "=", "value": "{{booked_test_test_book_id}}"}
+              ]
+          }
+       }'>
+                <div class="template-item appnt_card_list-test" clone-element>
+                  <div class="test_name">
+                    <span
+                      class="skeleton-loader inLflex"
+                      data-bind="test_list_test_name"></span>
+                  </div>
+                  <div class="appnt_card_body_actions actions"
+                    data-if="{{booked_test_status}} == 1">
+                    <div class="btn approve">
+                      <button
+                        allow-dataset-update
+                        data-book-id="booked_test_id"
+                        onclick="approveTestRequest(event)">
+                        👍 Approve
+                      </button>
+                    </div>
+                    <div class="btn decline">
+                      <button
+                        allow-dataset-update
+                        data-book-id="booked_test_id"
+                        onclick="cancelTestRequest(event)">
+                        ❌ Cancel
+                      </button>
+                    </div>
+                  </div>
+                  <div class="appnt_card_body_actions actions"
+                    data-else-if="{{booked_test_status}} == 22">
+                    <div class="btn approve">
+                      <button
+                        allow-dataset-update
+                        data-book-id="booked_test_id"
+                        style="background-color: var(--pending);">
+                        Test Approved
+                      </button>
+                    </div>
+                  </div>
+                  <div class="appnt_card_body_actions actions"
+                    data-else-if="{{booked_test_status}} == 8">
+                    <div class="btn approve">
+                      <button
+                        allow-dataset-update
+                        data-book-id="booked_test_id"
+                        style="background-color: var(--completed);">
+                        Test Completed
+                      </button>
+                    </div>
+                  </div>
+                  <div class="appnt_card_body_actions actions"
+                    data-else-if="{{booked_test_status}} == -1">
+                    <div class="btn approve">
+                      <button
+                        allow-dataset-update
+                        data-book-id="booked_test_id"
+                        placeholder-data
+                        style="background-color: crimson;border:none;">
+                        Test Canceled
+                      </button>
+                    </div>
+                  </div>
+                  <div class="appnt_card_body_actions actions" data-else>
+                    <div class="btn approve">
+                      <button
+                        allow-dataset-update
+                        data-book-id="booked_test_id">
+                        Decline
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="appnt_card_body_foot"></div>
+            </li>
+            <span data-else-if="{{dataSize}} === 0">No Appointment
+              scheduled.</span>
+          </div>
+
+        </ul>
+
+      </div>
+      <div class="foot">
+        <button>
+          <span>See All</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="foot_rpa"></div>
+</div>

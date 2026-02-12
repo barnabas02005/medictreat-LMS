@@ -1,0 +1,64 @@
+<div class="real-modal-content form-modal">
+  <div class="form_steps" id="formstepParent">
+    <form action="" id="testTypeForm" method="post" autocomplete="off">
+      <div class="major_text company" style="--delay: 0.3s">
+        <div class="close-modal">
+          <button type="button" class="close-rl-modal cls-rlmodal-btn">
+            <!-- Title: “Close Md SVG Vector”
+            Author: “krystonschwarzex“— https://www.svgrepo.com/author/krystonschwarze/
+            Source: “svgrepo.com“— https://www.svgrepo.com/
+            License: “CC Attribution License”— https://www.svgrepo.com/page/licensing/#CC%20Attribution
+				  -->
+            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g id="Menu / Close_MD">
+                <path
+                  id="Vector"
+                  d="M18 18L12 12M12 12L6 6M12 12L18 6M12 12L6 18"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <span class="normal">Create Test</span>
+      </div>
+
+      <!-- form steps starts here -->
+      <div
+        class="form-step active"
+        id="form1"
+        data-indication="Test name"
+        data-step="1"
+      >
+        <div class="tagline_txt" style="--delay: 0.4s">
+          <span
+            >✨ Give your test type a name—it'll help organize your tests and
+            make them easier to find!</span
+          >
+        </div>
+        <div class="input-boxes">
+          <div class="input_box" style="--delay: 0.6s">
+            <input
+              type="text"
+              id="testtype"
+              name="testtype"
+              placeholder="Enter Test Type (e.g., HAEMATOLOGY)"
+              data-mandatory
+            />
+          </div>
+          <div class="input_box" style="--delay: 0.9s">
+            <button type="button" onclick="nextStep()">Create</button>
+          </div>
+        </div>
+      </div>
+      <!-- form steps ends here -->
+      <div class="form_indication_slider" id="formIndicationSlider"></div>
+    </form>
+  </div>
+</div>

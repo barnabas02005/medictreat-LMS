@@ -1,0 +1,427 @@
+.card-action {
+  width: 95%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-white);
+  border: 1px solid var(--off-white);
+  border-radius: 10px;
+  padding: 0.4rem 0.4rem;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.card-action .left {
+  width: auto;
+  height: auto;
+  display: flex;
+  position: relative;
+  /* background: yellow; */
+}
+.card-action .left .media_show {
+  padding: 1.3rem;
+  width: 10px;
+  /* background: var(--off-white); */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: 0.8s ease-out;
+}
+.card-action:hover .left .media_show {
+  background: var(--off-white);
+}
+.card-action .left .media_show svg {
+  position: absolute;
+  stroke: var(--text-dark);
+  height: 70%;
+  width: 70%;
+}
+.card-action .right {
+  width: auto;
+  height: auto;
+  /* background: red; */
+}
+.card-action .right .up,
+.card-action .right .down {
+  width: auto;
+  height: auto;
+}
+
+.card-action .right .up .task_title {
+  width: auto;
+  height: auto;
+}
+.task_title span {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+.card-action .right .down .task_description {
+  width: auto;
+  height: auto;
+  font-size: 0.7rem;
+  color: var(--svg-icon-light);
+}
+
+.list-view {
+  width: 100%;
+  height: auto;
+  /* background: rgba(255, 255, 255, .04); */
+  border-radius: 10px;
+  padding: 0.8rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.list-view .title {
+  width: fit-content;
+  height: auto;
+}
+.list-view .title span {
+  font-size: 1.2rem;
+  color: var(--bg-white);
+  font-weight: 450;
+}
+.list-view .all-listings {
+  height: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.list-view .listing {
+  height: auto;
+  max-height: 800px;
+  width: 100%;
+  /* background: red; */
+  background: var(--bg-white);
+  border: 1px solid var(--off-white);
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  /* border: 1px solid var(--bg-dark3-mode); */
+  overflow: auto;
+  scrollbar-width: 1px;
+}
+.listing .test-view {
+  width: 100%;
+  height: auto;
+  /* background: green; */
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  gap: 20px;
+  pointer-events: none;
+}
+.test-view .head {
+  height: auto;
+  width: 100%;
+  /* background: red; */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.test-view .head .avatar {
+  padding: 20px;
+  width: 10px;
+  background: var(--off-white);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+}
+.test-view .head .avatar img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  position: absolute;
+  border-radius: inherit;
+}
+.test-view .head .patient_name {
+  width: 160px;
+  height: auto;
+}
+.test-view .head .patient_name span {
+  font-size: 1.04rem;
+  font-weight: 450;
+  color: var(--slick-dark);
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+}
+.test-view .head .book_id {
+  position: absolute;
+  right: 0px;
+  width: fit-content;
+  max-width: 80px;
+  height: auto;
+  /* background: red; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.test-view .head .book_id span {
+  padding: 0.4rem 0.6rem;
+  background: var(--in-progress);
+  border-radius: 11px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--bg-dark2-mode);
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.test-view .children {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  /* background: red; */
+  display: none;
+  pointer-events: auto;
+}
+.test-view .children.show {
+  display: flex;
+}
+.test-view .children .test-it-list {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 0.4rem 0.6rem;
+  background: var(--slick-white);
+  border-radius: 10px;
+}
+.test-it-title {
+  width: auto;
+  height: auto;
+  padding: 0.2rem 0.6rem;
+  background: var(--light-search-box);
+  border-radius: 9px;
+}
+.test-it-title span {
+  font-size: 1.02rem;
+  font-weight: 450;
+  color: var(--svg-icon-light);
+}
+.test-it-list .test-it-body {
+  display: flex;
+  align-items: center;
+  height: auto;
+  width: 100%;
+  gap: 16px;
+}
+.test-it-list .test-it-body.column {
+  display: ruby;
+  align-items: initial;
+  justify-content: space-between;
+  height: auto;
+  width: 100%;
+  columns: 3;
+  column-gap: 30px;
+}
+.test-it-list .test-name {
+  height: auto;
+  width: auto;
+  max-width: 130px;
+  overflow: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.test-it-list .test-name span {
+  font-size: 1.06rem;
+  color: var(--text-light);
+  /* text-overflow: ellipsis; */
+  /* white-space: nowrap; */
+  /* width: 100%; */
+  /* display: block; */
+}
+.test-it-list .action-button {
+  width: fit-content;
+  max-width: 200px;
+  height: auto;
+}
+.test-it-list .test-it-body.column .action-button {
+  margin-bottom: 10px;
+  margin-right: 10px;
+}
+.test-it-list .action-button button {
+  width: 100%;
+  height: auto;
+  padding: 0.4rem 0.6rem;
+  background: var(--bg-white);
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.4s ease-in;
+  color: var(--text-dark);
+}
+.test-it-list .action-button button:hover {
+  transform: scale(1.02);
+}
+.test-view .foot {
+  width: 96%;
+  max-width: 100%;
+  height: auto;
+  background: rgba(242, 102, 113, 0.4);
+  padding: 0.25rem 0.8rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+.test-view .foot .balance_note {
+  width: 100%;
+  height: auto;
+}
+.test-view .balance_note span {
+  font-size: 0.92rem;
+  color: var(--theme-red-light);
+  font-weight: 500;
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 456px) {
+}
+@media (min-width: 600px) {
+}
+@media (min-width: 700px) {
+  .test-view .foot {
+    width: fit-content;
+    max-width: 600px;
+  }
+}
+@media (min-width: 768px) {
+}
+@media (min-width: 992px) {
+  .list-view {
+    padding: 0.8rem 1rem;
+  }
+  .list-view .title span {
+    font-size: 1.6rem;
+  }
+  .list-view .all-listings {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    column-gap: 25px;
+  }
+  .list-view .listing {
+    height: fit-content;
+    width: 400px;
+    cursor: pointer;
+    transition: all 0.6s ease-out;
+  }
+  .list-view .listing:hover {
+    background: var(--bg-white);
+    border: 1px solid var(--off-white);
+  }
+  .test-view .head .book_id {
+    right: 10px;
+    max-width: 140px;
+  }
+  .test-it-list .test-name {
+    scrollbar-width: none;
+    width: 55%;
+    max-width: 200px;
+  }
+}
+@media (min-width: 1024px) {
+  .card-action {
+    width: 340px;
+  }
+  .list-view .listing {
+    height: fit-content;
+    width: 350px;
+  }
+  .test-it-list .action-button button {
+    font-size: 0.74rem;
+  }
+}
+@media (min-width: 1280px) {
+}
+@media (min-width: 1356px) {
+  .list-view .listing {
+    /* width: 400px; */
+  }
+}
+@media (min-width: 1456px) {
+  .list-view .listing {
+    width: 400px;
+  }
+}
+@media (min-width: 1756px) {
+  .list-view .listing {
+    width: 350px;
+  }
+}
+
+@media (max-height: 500px) {
+  .page_actual_content {
+    overflow: scroll !important;
+  }
+  .all-real-modals {
+    display: none !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .card-action {
+    background: var(--bg-dark2-mode);
+    border: 1px solid var(--off-dark);
+  }
+  .card-action:hover .left .media_show {
+    background: var(--slick-dark);
+  }
+  .task_title span {
+    color: var(--bg-white);
+  }
+  .list-view .listing {
+    background: var(--off-dark);
+    border: none;
+    border-radius: 12px;
+  }
+  .test-view .head .avatar {
+    background: var(--dark-search-box);
+  }
+  .test-view .head .patient_name span {
+    color: var(--off-white);
+  }
+  .test-it-title {
+    background: var(--dark3);
+  }
+  .test-view .children .test-it-list {
+    background: var(--dark-search-box);
+  }
+  .test-it-list .test-name span {
+    color: var(--light-search-box);
+  }
+  .test-it-list .action-button button {
+    background: var(--bg-dark-mode);
+    color: var(--slick-white);
+  }
+  @media (min-width: 992px) {
+    .list-view .listing:hover {
+      background: var(--bg-dark2-mode);
+      border: 1px solid var(--off-dark);
+    }
+  }
+}

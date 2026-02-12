@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | New Entries</title>
+    <link rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style" />
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/form.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/form.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+    <link rel="preload" href="../assets/css/tab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/tab.css" />
+  </head>
+
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac form-entries">
+          <div class="chosen_element">
+            <ul>
+              <li>
+                <span class="txt">Blood test</span>
+                <div class="icon_cancel">
+                  <!-- Title: “Close Md SVG Vector”
+                    Author: “krystonschwarzex“— https://www.svgrepo.com/author/krystonschwarze/
+                    Source: “svgrepo.com“— https://www.svgrepo.com/
+                    License: “CC Attribution License”— https://www.svgrepo.com/page/licensing/#CC%20Attribution
+                  -->
+                  <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                  <svg viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <g id="Menu / Close_MD">
+                      <path id="Vector"
+                        d="M18 18L12 12M12 12L6 6M12 12L18 6M12 12L6 18"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"></path>
+                    </g>
+                  </svg>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form_steps auto-height" id="formstepParentNewBooking">
+            <form action id="appointmentForm" method="post" autocomplete="off"
+              style="overflow: initial;">
+              <!-- <div class="major_text" style="--delay: 0.3s">
+                <span>Create Appointement</span>
+              </div> -->
+
+              <!-- form steps starts here -->
+              <div class="form-step active" id="form1"
+                data-indication="Select Test" data-step="1">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>🧪 Select Test(s) – Choose the test(s) the patient needs
+                    to
+                    undergo.</span>
+                </div>
+                <div class="input-boxes tabHere"
+                  data-source="../api/dataQuery.php"
+                  data-query='{"queryBuilder": {"table": {"name": "test_type", "dbKey": "comp"}, "select": ["*"]}}'
+                  data-autoload="true"
+                  data-show-all="true">
+                  <!-- Search Bar -->
+                  <div class="tab-search">
+                    <input type="text" id="tabSearch"
+                      placeholder="Search tests..." />
+                    <div id="searchStatus" class="search-status"></div>
+                  </div>
+                  <div class="tabs" style="--delay: 0.5s" shuffle-data>
+                    <button class="category-btn tab active" data-category="all"
+                      type="button">
+                      📋 All
+                    </button>
+                    <button
+                      class="category-btn tab template-item"
+                      allow-dataset-update
+                      clone-element
+                      data-category="test_type_type"
+                      type="button">
+                      <span data-bind="test_type_type"></span>
+                    </button>
+                  </div>
+                  <label id="initialMessage" class="initial-message">
+                    Enter a search term to view content
+                  </label>
+
+                  <div class="all-tab-list" id="searchResults"
+                    style="display: none;">
+                    <div class="category-section" allow-dataset-update
+                      clone-element data-category-id="test_type_id"
+                      style="--delay: 0.2s">
+                      <span class="group_title"
+                        data-bind="test_type_type"></span>
+                      <div
+                        allow-dataset-update
+                        class="dataLogic-holding"
+                        data-source="../api/dataQuery.php"
+                        data-category-id="test_type_id"
+                        data-query='{
+                        "queryBuilder": {
+                          "table": {"name": "test_list", "dbKey": "comp"}, 
+                          "select": ["*"],
+                          "where": [
+                            {
+                              "field": "test_list.test_type",
+                              "operator": "=",
+                              "value": "{{test_type_id}}"
+                            }
+                          ]
+                        }
+                      }'
+                        data-search-target
+                        data-autoload="false">
+                        <label class="custom-checkbox" clone-element>
+                          <input allow-dataset-update id="selected_tests"
+                            type="checkbox" name="labtest[]" value
+                            data-mandatory data-rl-value="test_list_test_name"
+                            data-price="test_list_price"
+                            data-bind="test_list_id" />
+                          <div class="test_name_price">
+                            <div class="test-name-li">
+                              <span class="label-text"
+                                data-bind="test_list_test_name"></span>
+                            </div>
+                            <div class="test-price-li">
+                              <span class="label-text"
+                                placeholder-data>&#8358;
+                                &nbsp;{{test_list_price}}</span>
+                            </div>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <label id="noResults" class="no-results"
+                    style="display: none">
+                    <!-- No tests found matching your search. -->
+                  </label>
+
+                  <!-- <div class="input_box" style="--delay: 1.1s">
+                  <button type="button" id="tabShowMoreBtn" class="tab-show-more-btn">
+                    Show More
+                  </button>
+                </div> -->
+
+                  <div class="input_box long-list-btn" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-step" id="form2" data-indication="Full Name"
+                data-step="2">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>👤 Full Name – Enter the patient's full name as per
+                    their
+                    records.</span>
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <input style="text-transform: capitalize;" type="text" id="full_name" name="fullname"
+                      placeholder="Full name" data-mandatory />
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-step" id="form3" data-indication="Gender"
+                data-step="3">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>🚻 Gender – Select the patient's gender for accurate
+                    record-keeping.</span>
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box radio-btn-in" style="--delay: 0.6s">
+                    <label class="form-radio-control">
+                      <input id="gender" type="radio" name="gender" value="0"
+                        data-mandatory data-rl-value="Male" />
+                      Male
+                    </label>
+                    <label class="form-radio-control">
+                      <input id="gender" type="radio" name="gender" value="1"
+                        data-mandatory data-rl-value="Female" />
+                      Female
+                    </label>
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-step" id="form4" data-indication="Age"
+                data-step="4">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>🎂 Age – Input the patient's age to ensure proper test
+                    categorization.</span>
+                </div>
+                <div id="ageInput" class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <input type="number" id="age" name="age" placeholder="Age"
+                      data-mandatory />
+                  </div>
+                  <div class="input_box radio-btn-in" style="--delay: 0.6s">
+                    <label class="form-radio-control">
+                      <input id="radioAdultAge" type="radio" name="age"
+                        value="Adult"
+                        data-rl-value="Adult" />
+                      Adult
+                    </label>
+                    <label class="form-radio-control">
+                      <input id="radioChildAge" type="radio" name="age"
+                        value="Child"
+                        data-rl-value="Child" />
+                      Child
+                    </label>
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-step" id="form5" data-indication="Mobile Number"
+                data-step="5">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>📞 Mobile Number – Provide a contact number for updates
+                    and
+                    notifications.</span>
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <input type="tel" placeholder="Mobile Number"
+                      name="mobilenumber" id="mobile_number" />
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-step" id="form6"
+                data-indication="Referral Details" data-step="6">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>📜 Referral Details – Enter the referring doctor’s name
+                    or
+                    hospital (if applicable).</span>
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <input type="text" id="referal" name="Referal"
+                      placeholder="Referal" />
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-step" id="form7" data-indication="Payment Method"
+                data-step="7">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>💳 Payment Details – Choose the payment method and
+                    confirm
+                    the transaction.</span>
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <label class="custom-checkbox">
+                      <input class="payment-method" id="payment_method"
+                        type="checkbox" name="paymentmethod" value="cash"
+                        data-mandatory />
+                      <div class="test_name_price cash">
+                        <div class="label-cnt test-name-li">
+                          <div class="icon">
+                            <!-- Title: “Money 3 SVG Vector”
+                              Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                              Source: “svgrepo.com“— https://www.svgrepo.com/
+                              License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                            -->
+                            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <svg viewBox="0 0 24 24" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M17 20.5H7C4 20.5 2 19 2 15.5V8.5C2 5 4 3.5 7 3.5H17C20 3.5 22 5 22 8.5V15.5C22 19 20 20.5 17 20.5Z"
+                                stroke-width="1.5" stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round" />
+                              <path
+                                d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
+                                stroke-width="1.5" stroke-miterlimit="10"
+                                stroke-linecap="round"
+                                stroke-linejoin="round" />
+                              <path d="M19 7H16" stroke-width="1.5"
+                                stroke-miterlimit="10" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                              <path d="M8 17H5" stroke-width="1.5"
+                                stroke-miterlimit="10" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            </svg>
+                          </div>
+                          <div class="txt">Cash</div>
+                        </div>
+                      </div>
+                    </label>
+                    <label class="custom-checkbox">
+                      <input class="payment-method" id="payment_method"
+                        type="checkbox" name="paymentmethod"
+                        value="banktransfer" data-mandatory />
+                        <div class="test_name_price banktransfer">
+                          <div class="label-cnt test-name-li">
+                              <div class="icon">
+                                <!-- Title: “Bank SVG Vector”
+                                  Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                                  Source: “svgrepo.com“— https://www.svgrepo.com/
+                                  License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                                -->
+                                <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                <svg viewBox="0 0 24 24" fill="none"
+                                  xmlns="http://www.w3.org/2000/svg">
+                                  <path
+                                    d="M12.37 2.15009L21.37 5.75006C21.72 5.89006 22 6.31006 22 6.68006V10.0001C22 10.5501 21.55 11.0001 21 11.0001H3C2.45 11.0001 2 10.5501 2 10.0001V6.68006C2 6.31006 2.28 5.89006 2.63 5.75006L11.63 2.15009C11.83 2.07009 12.17 2.07009 12.37 2.15009Z"
+                                    stroke-width="1.5" stroke-miterlimit="10"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                  <path
+                                    d="M22 22H2V19C2 18.45 2.45 18 3 18H21C21.55 18 22 18.45 22 19V22Z"
+                                    stroke-width="1.5"
+                                    stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                  <path d="M4 18V11" stroke-width="1.5"
+                                    stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                  <path d="M8 18V11" stroke-width="1.5"
+                                    stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                  <path d="M12 18V11" stroke-width="1.5"
+                                    stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                  <path d="M16 18V11" stroke-width="1.5"
+                                    stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                  <path d="M20 18V11" stroke-width="1.5"
+                                    stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                  <path d="M1 22H23" stroke-width="1.5"
+                                    stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                  <path
+                                    d="M12 8.5C12.8284 8.5 13.5 7.82843 13.5 7C13.5 6.17157 12.8284 5.5 12 5.5C11.1716 5.5 10.5 6.17157 10.5 7C10.5 7.82843 11.1716 8.5 12 8.5Z"
+                                    stroke-width="1.5" stroke-miterlimit="10"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                              </div>
+                              <div class="txt">Bank Transfer</div>
+                              <div class="right_absolute">
+                                <div class="icon">
+                                  <svg viewBox="0 -139.5 750 750" version="1.1"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <desc>Created with Sketch.</desc>
+                                    <defs></defs>
+                                    <g id="Page-1" stroke="none" stroke-width="1"
+                                      fill="none" fill-rule="evenodd">
+                                      <g id="verve" fill-rule="nonzero">
+                                        <rect id="Rectangle-path" fill="#00425F" x="0"
+                                          y="0" width="750" height="471" rx="40">
+                                        </rect>
+                                        <circle id="Oval" fill="#EE312A"
+                                          cx="156.26347" cy="215.5"
+                                          r="115.26347"></circle>
+                                        <path
+                                          d="M156.26347,264.87251 C130.48369,206.43174 111.57857,151.84021 111.57857,151.84021 L72.05384,151.84021 C72.05384,151.84021 96.11071,221.91184 140.79561,309.54065 L171.73134,309.54065 C216.41624,221.91184 240.47311,151.84021 240.47311,151.84021 L200.94837,151.84021 C200.94837,151.84021 182.04325,206.43174 156.26347,264.87251 Z"
+                                          id="Shape" fill="#FFFFFF"></path>
+                                        <path
+                                          d="M708.04515,257.60566 L630.71641,257.60566 C630.71641,257.60566 632.43441,283.3869 666.80307,283.3869 C683.98685,283.3869 701.17192,278.22677 701.17192,278.22677 L704.60925,305.72097 C704.60925,305.72097 687.42418,312.59491 663.36588,312.59491 C628.99845,312.59491 598.06688,295.41041 598.06688,247.29525 C598.06688,209.48978 622.12375,185.4322 656.4926,185.4322 C708.04515,185.4322 711.48248,236.98469 708.04515,257.60566 Z M654.77471,209.48978 C632.43436,209.48978 630.71641,233.54736 630.71641,233.54736 L678.83158,233.54736 C678.83158,233.54736 677.11363,209.48978 654.77471,209.48978 Z"
+                                          id="Shape" fill="#FFFFFF"></path>
+                                        <path
+                                          d="M442.3337,216.74823 L447.48884,189.25332 C447.48884,189.25332 407.67636,177.17202 375.31538,199.56388 L375.31538,309.54067 L409.68552,309.54067 L409.68281,220.18485 C423.42925,209.87443 442.3337,216.74823 442.3337,216.74823 Z"
+                                          id="Shape" fill="#FFFFFF"></path>
+                                        <path
+                                          d="M348.41613,257.60566 L271.08739,257.60566 C271.08739,257.60566 272.80539,283.3869 307.17405,283.3869 C324.35783,283.3869 341.54148,278.22677 341.54148,278.22677 L344.97881,305.72097 C344.97881,305.72097 327.79517,312.59491 303.73687,312.59491 C269.36802,312.59491 238.43649,295.41041 238.43649,247.29525 C238.43649,209.48978 262.49479,185.4322 296.86364,185.4322 C348.41613,185.4322 351.852,236.98469 348.41613,257.60566 Z M295.14426,209.48978 C272.80534,209.48978 271.08739,233.54736 271.08739,233.54736 L319.20256,233.54736 C319.20256,233.54736 317.4846,209.48978 295.14426,209.48978 Z"
+                                          id="Shape" fill="#FFFFFF"></path>
+                                        <path
+                                          d="M525.80355,268.32373 C515.12048,242.341853 506.501709,215.55843 500.02729,188.22223 L465.66129,188.22677 C465.66129,188.22677 482.845,254.57171 512.05993,309.5462 L539.54717,309.5462 C568.76212,254.57171 585.94581,188.239 585.94581,188.239 L551.57981,188.239 C545.103957,215.569341 536.48521,242.34708 525.80355,268.32373 Z"
+                                          id="Shape" fill="#FFFFFF"></path>
+                                      </g>
+                                    </g>
+                                  </svg>
+                                </div>
+                                <div class="icon">
+                                  <!-- Title: “Mastercard SVG Vector”
+                                    Author: “Garuda Technology“— https://www.svgrepo.com/author/Garuda%20Technology/
+                                    Source: “svgrepo.com“— https://www.svgrepo.com/
+                                    License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                                  -->
+                                  <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                  <svg viewBox="0 -11 70 70" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="0.5" y="0.5" width="69" height="47"
+                                      rx="5.5" fill="white" stroke="#D9D9D9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                      d="M35.3945 34.7619C33.0114 36.8184 29.92 38.0599 26.5421 38.0599C19.0047 38.0599 12.8945 31.8788 12.8945 24.254C12.8945 16.6291 19.0047 10.448 26.5421 10.448C29.92 10.448 33.0114 11.6895 35.3945 13.7461C37.7777 11.6895 40.869 10.448 44.247 10.448C51.7843 10.448 57.8945 16.6291 57.8945 24.254C57.8945 31.8788 51.7843 38.0599 44.247 38.0599C40.869 38.0599 37.7777 36.8184 35.3945 34.7619Z"
+                                      fill="#ED0006" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                      d="M35.3945 34.7619C38.3289 32.2296 40.1896 28.4616 40.1896 24.254C40.1896 20.0463 38.3289 16.2783 35.3945 13.7461C37.7777 11.6895 40.869 10.448 44.247 10.448C51.7843 10.448 57.8945 16.6291 57.8945 24.254C57.8945 31.8788 51.7843 38.0599 44.247 38.0599C40.869 38.0599 37.7777 36.8184 35.3945 34.7619Z"
+                                      fill="#F9A000" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                      d="M35.3946 13.7461C38.329 16.2784 40.1897 20.0463 40.1897 24.254C40.1897 28.4616 38.329 32.2295 35.3946 34.7618C32.4603 32.2295 30.5996 28.4616 30.5996 24.254C30.5996 20.0463 32.4603 16.2784 35.3946 13.7461Z"
+                                      fill="#FF5E00" />
+                                  </svg>
+                                </div>
+                                <div class="icon">
+                                  <!-- Title: “Visa SVG Vector”
+                                    Author: “Garuda Technology“— https://www.svgrepo.com/author/Garuda%20Technology/
+                                    Source: “svgrepo.com“— https://www.svgrepo.com/
+                                    License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                                  -->
+                                  <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                  <svg viewBox="0 -11 70 70" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="0.5" y="0.5" width="69" height="47"
+                                      rx="5.5" fill="white" stroke="#D9D9D9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                      d="M21.2505 32.5165H17.0099L13.8299 20.3847C13.679 19.8267 13.3585 19.3333 12.8871 19.1008C11.7106 18.5165 10.4142 18.0514 9 17.8169V17.3498H15.8313C16.7742 17.3498 17.4813 18.0514 17.5991 18.8663L19.2491 27.6173L23.4877 17.3498H27.6104L21.2505 32.5165ZM29.9675 32.5165H25.9626L29.2604 17.3498H33.2653L29.9675 32.5165ZM38.4467 21.5514C38.5646 20.7346 39.2717 20.2675 40.0967 20.2675C41.3931 20.1502 42.8052 20.3848 43.9838 20.9671L44.6909 17.7016C43.5123 17.2345 42.216 17 41.0395 17C37.1524 17 34.3239 19.1008 34.3239 22.0165C34.3239 24.2346 36.3274 25.3992 37.7417 26.1008C39.2717 26.8004 39.861 27.2675 39.7431 27.9671C39.7431 29.0165 38.5646 29.4836 37.3881 29.4836C35.9739 29.4836 34.5596 29.1338 33.2653 28.5494L32.5582 31.8169C33.9724 32.3992 35.5025 32.6338 36.9167 32.6338C41.2752 32.749 43.9838 30.6502 43.9838 27.5C43.9838 23.5329 38.4467 23.3004 38.4467 21.5514ZM58 32.5165L54.82 17.3498H51.4044C50.6972 17.3498 49.9901 17.8169 49.7544 18.5165L43.8659 32.5165H47.9887L48.8116 30.3004H53.8772L54.3486 32.5165H58ZM51.9936 21.4342L53.1701 27.1502H49.8723L51.9936 21.4342Z"
+                                      fill="#172B85" />
+                                  </svg>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                    </label>
+                    <label class="custom-checkbox">
+                      <input class="payment-method" id="payment_method"
+                        type="checkbox" name="paymentmethod" value="pos"
+                        data-mandatory />
+                        <div class="test_name_price pos">
+                          <div class="label-cnt test-name-li">
+                            <div class="icon">
+                              <!-- Title: “Card Pos SVG Vector”
+                                Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                                Source: “svgrepo.com“— https://www.svgrepo.com/
+                                License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                              -->
+                              <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                              <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3.92969 15.8792L15.8797 3.9292"
+                                  stroke-width="1.5" stroke-miterlimit="10"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M11.1013 18.2791L12.3013 17.0791"
+                                  stroke-width="1.5" stroke-miterlimit="10"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M13.793 15.5887L16.183 13.1987"
+                                  stroke-width="1.5" stroke-miterlimit="10"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                                <path
+                                  d="M3.60127 10.239L10.2413 3.599C12.3613 1.479 13.4213 1.469 15.5213 3.569L20.4313 8.479C22.5313 10.579 22.5213 11.639 20.4013 13.759L13.7613 20.399C11.6413 22.519 10.5813 22.529 8.48127 20.429L3.57127 15.519C1.47127 13.419 1.47127 12.369 3.60127 10.239Z"
+                                  stroke-width="1.5" stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                                <path d="M2 21.9985H22" stroke-width="1.5"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+                            </div>
+                            <div class="txt">POS</div>
+                          </div>
+                        </div>
+                    </label>
+                  </div>
+                  <div class="input_box" style="--delay: 0.8s">
+                    <div class="tagline_txt" style="--delay: 0.4s">
+                      <span>🕒 Pay Later – Select this option to defer payment
+                        and
+                        complete it at a later time.</span>
+                    </div>
+                    <label class="custom-checkbox">
+                      <input class="payment-method" id="payment_method"
+                        type="checkbox" name="paymentmethod"
+                        value="paylater" data-mandatory />
+                        <div class="test_name_price paylater">
+                          <div class="label-cnt test-name-li">
+                            <div class="icon">
+                              <!-- Title: “Empty Wallet Time SVG Vector”
+                                Author: “Iconsax“— https://www.svgrepo.com/author/Iconsax/
+                                Source: “svgrepo.com“— https://www.svgrepo.com/
+                                License: “MIT License”— https://www.svgrepo.com/page/licensing/#MIT 
+                              -->
+                              <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                              <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M18.04 13.55C17.62 13.96 17.38 14.55 17.44 15.18C17.53 16.26 18.52 17.05 19.6 17.05H21.5V18.24C21.5 20.31 19.81 22 17.74 22H7.64C8.47 21.27 9 20.2 9 19C9 16.79 7.21 15 5 15C4.06 15 3.19 15.33 2.5 15.88V11.51C2.5 9.44001 4.18999 7.75 6.25999 7.75H17.74C19.81 7.75 21.5 9.44001 21.5 11.51V12.95H19.48C18.92 12.95 18.41 13.17 18.04 13.55Z"
+                                  stroke-width="1.5" stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                                <path
+                                  d="M2.5 11.5101V7.84014C2.5 6.65014 3.23 5.59009 4.34 5.17009L12.28 2.17009C13.52 1.71009 14.85 2.62012 14.85 3.95012V7.75011"
+                                  stroke-width="1.5" stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                                <path
+                                  d="M22.5588 13.9702V16.0302C22.5588 16.5802 22.1188 17.0302 21.5588 17.0502H19.5988C18.5188 17.0502 17.5288 16.2602 17.4388 15.1802C17.3788 14.5502 17.6188 13.9602 18.0388 13.5502C18.4088 13.1702 18.9188 12.9502 19.4788 12.9502H21.5588C22.1188 12.9702 22.5588 13.4202 22.5588 13.9702Z"
+                                  stroke-width="1.5" stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                                <path d="M7 12H14" stroke-width="1.5"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                                <path
+                                  d="M9 19C9 20.2 8.47 21.27 7.64 22C6.93 22.62 6.01 23 5 23C2.79 23 1 21.21 1 19C1 17.74 1.58 16.61 2.5 15.88C3.19 15.33 4.06 15 5 15C7.21 15 9 16.79 9 19Z"
+                                  stroke-width="1.5" stroke-miterlimit="10"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M5.25 17.75V19.25L4 20" stroke-width="1.5"
+                                  stroke-miterlimit="10"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+                            </div>
+                            <div class="txt">Pay later</div>
+                          </div>
+                        </div>
+                    </label>
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-step" id="form8"
+                data-indication="Confirm Payment" data-step="8">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>💳 Confirm Payment – Confirm the transaction.</span>
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <div class="confirm_section"
+                      id="paymentConfirmationContent"></div>
+                    <!-- <div class="confirm_section">
+                      <div class="gif_pulse">
+                        <img
+                          src="../../global_asset/img/gifs/Pulse_Animation - 1739825032775.gif"
+                          alt="pulse animation"
+                        />
+                      </div>
+                      <div class="confirm_note">
+                        ✅ Confirm payment of
+                        <span class="pricing">₦5000</span> via cash.
+                      </div>
+                    </div> -->
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button"
+                      onclick="nextStep(this)">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-step" id="form9"
+                data-indication="Review & Confirm" data-step="9">
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span>📝 Review & Confirm – Review and finalize the
+                    appointment
+                    entry for lab processing.</span>
+                </div>
+                <div class="input-boxes">
+                  <div class="input_box" style="--delay: 0.6s">
+                    <span class="test-entry-review">
+                      "The patient’s name is
+                      <span class="extract_f_input" data-key="full_name">[Full
+                        Name]</span>, a
+                      <span class="extract_f_input"
+                        data-key="gender">[Male/Female]</span>
+                      aged
+                      <span class="extract_f_input" data-key="age">[Age]</span>.
+                      They have been scheduled for the following test(s):
+                      <span class="extract_f_input"
+                        data-key="selected_tests">[Selected Test(s)]</span>.
+                      Their contact
+                      number is
+                      <span class="extract_f_input"
+                        data-key="mobile_number">[Mobile Number]</span>.
+                      Referral details:
+                      <span class="extract_f_input"
+                        data-key="referal">[Doctor/Hospital Name or
+                        "None"]</span>. Payment
+                      has been processed via
+                      <span class="extract_f_input"
+                        data-key="payment_method">[Payment Method]</span>."
+                    </span>
+                  </div>
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button data-onclick-msg-original="Submit"
+                      data-onclick-msg-processing="Processing your booking..."
+                      id="finishBtn">
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- form steps ends here -->
+              <div class="form_indication_slider"
+                id="formIndicationSlider"></div>
+            </form>
+          </div>
+        </div>
+        <!-- REAL MODALS starts -->
+        <!--#include virtual="../includes/realmodals.html" -->
+        <!-- REAL MODALS ends -->
+
+        <!--#include virtual="../includes/rightpane.html" -->
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomtab.html" -->
+    <!--#include virtual="../includes/bottomsheet.html" -->
+    <!--#include virtual="../includes/footer.html" -->
+    <script type="module">
+    import userManager from "../utils/userManager.js";
+    async function checkUserAuthen() {
+      const isFetched = await userManager.fetchUserData();
+
+      if (isFetched) {
+        if (!userManager.isRoleExisting()) {
+          window.location.href = `../views/assignRole.html?reason=Noroleassigned`;
+        }
+      } else {
+        console.log("Failed to fetch user data.");
+      }
+    }
+
+    setInterval(() => {
+      checkUserAuthen();
+    }, 300000);
+  </script>
+    <script>
+    let minPasswordChar = 8;
+    let minMobileNumberChar = 11;
+  </script>
+    <script src="../assets/js/multi_step_form.js"></script>
+    <script>
+    const modalConfig = [
+      {
+        menuOpen: document.getElementById("sideBarOpen"),
+        menuClose: document.getElementById("sideBarClose"),
+        modal: document.getElementById("sideBar"),
+        shiftBodyClasses: [
+          "page_actual_content",
+          "smscrn_mobile-top-tab",
+          "bottom-tab",
+        ],
+        position: "sides_lf_T_rt",
+        modalId: "sideBar",
+      },
+      {
+        menuOpen: document.getElementById("rightSideBarOpen"),
+        menuClose: document.getElementById("rightSideBarClose"),
+        modal: document.getElementById("rightSideBar"),
+        shiftBodyClasses: ["left_page_ac"],
+        position: "sides_rt_T_lf",
+        modalId: "rightSideBar",
+      },
+      {
+        menuOpen: document.getElementById("newEntries"),
+        menuClose: document.getElementById("bottomSheetClose"),
+        modal: document.getElementById("bottomSheet"),
+        shiftBodyClasses: ["bottom-tab"],
+        position: "sides_rt_T_lf",
+        modalId: "newEntries",
+      },
+    ];
+  </script>
+    <!-- <script src="../assets/js/tabs.js"></script> -->
+    <script src="../assets/js/submitForm.js"></script>
+    <script src="../assets/js/formDataHandler.js"></script>
+    <script src="../assets/js/populate.js"></script>
+    <script data-for="tab-list">
+      // Global variable to track if test types are loaded
+      let testTypesLoaded = false;
+      let activeCategory = "all";
+      const searchTargets = [];
+      let showAllResults; // Will be set based on data-show-all attribute
+      let allLoadedData = {}; // Store all loaded data by category ID
+      let loadedSectionsCount = 0; // Track how many sections have been populated
+
+      // Directly listen for the dbDataReady event (emitted by populate.js)
+      document.addEventListener("DOMContentLoaded", function () {
+        // alert("Triggered");
+        // Only run once when test types are first loaded
+        if (!testTypesLoaded) {
+          console.log("Test types loaded, initializing search...");
+          testTypesLoaded = true;
+
+          // Get showAllResults from data attribute
+          const tabElement = document.querySelector(".tabHere");
+          showAllResults = tabElement.getAttribute("data-show-all") === "true";
+          console.log("Tab Element: ", tabElement);
+          console.log("ShowAll Results: ", showAllResults);
+          
+          // Initialize search functionality
+          initializeSearch();
+
+          // Now load data for each category section
+          const categorySections = document.querySelectorAll(
+            ".category-section:not([clone-element])"
+          );
+          categorySections.forEach((section) => {
+            const searchTarget = section.querySelector("[data-search-target]");
+            if (searchTarget) {
+              const categoryId = section.getAttribute("data-category-id");
+              console.log("Loading data for category ID:", categoryId);
+
+              // Store this search target for later use
+              searchTargets.push({
+                element: searchTarget,
+                categoryId: categoryId,
+                categoryName: section
+                  .querySelector(".group_title")
+                  .textContent.trim(),
+              });
+
+              // Parse and store query data
+              searchTarget._queryData = JSON.parse(
+                searchTarget.getAttribute("data-query")
+              );
+            }
+          });
+          
+          // Load all data first
+          loadAllData().then(() => {
+            // Then handle display based on showAllResults
+            if (showAllResults) {
+              const searchResults = document.getElementById("searchResults");
+              const initialMessage = document.getElementById("initialMessage");
+              
+              // Show results, hide initial message
+              searchResults.style.display = "";
+              initialMessage.style.display = "none";
+              
+              // Display data based on category
+              filterByCategory(activeCategory);
+              
+            } else {
+              // Hide all results initially
+              hideAllResults();
+            }
+          });
+        }
+      });
+
+      // Load all data for all categories at once
+      function loadAllData() {
+        console.log("Loading all data for all categories");
+        const promises = [];
+        
+        const categorySections = document.querySelectorAll(
+          ".category-section:not([clone-element])"
+        );
+
+        categorySections.forEach((section) => {
+          const searchTarget = section.querySelector("[data-search-target]");
+          if (!searchTarget) return;
+
+          // Get category ID from section
+          const categoryId = section.getAttribute("data-category-id");
+
+          // Create a query to get all items in this category
+          const query = {
+            queryBuilder: {
+              table: { name: "test_list", dbKey: "comp" },
+              select: ["*"],
+              where: [
+                {
+                  field: "test_list.test_type",
+                  operator: "=",
+                  value: categoryId,
+                },
+              ],
+            },
+          };
+          
+          
+
+          // Store the promise for this fetch
+          const promise = fetch("../api/dataQuery.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(query),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              console.log(`Loaded data for category ${categoryId}:`, data);
+              
+              // Store data by category ID for later use
+              allLoadedData[categoryId] = data;
+              
+              // Hide this section initially if not showing all
+              // Hide this section initially if not showing all
+              if (!showAllResults) {
+                    section.style.display = "none";
+                }
+                
+
+                // Populate the section and return a promise to track DOM updates
+                return new Promise((resolve) => {
+                    populateSearchTarget(searchTarget, data);
+                    requestAnimationFrame(() => {
+                        resolve(); // Ensure DOM updates before resolving
+                    });
+                });
+
+
+            })
+            .catch((error) => {
+              console.error(`Error loading data for category ${categoryId}:`, error);
+            });
+            
+          promises.push(promise);
+        });
+        
+        // Wait for ALL data fetches AND DOM updates before dispatching event
+        return Promise.all(promises);
+      }
+
+      // Check if all sections have been populated
+      function checkAllSectionsLoaded() {
+        console.log("triggered");
+          loadedSectionsCount++;
+
+          // Check if the number of populated sections matches total sections
+          const totalSections = document.querySelectorAll(".category-section:not([clone-element])").length;
+
+          if (loadedSectionsCount === totalSections) {
+              // All data is loaded, dispatch the event
+              console.log("🚀 All data fully loaded into the DOM, dispatching productsLoaded...");
+              document.dispatchEvent(new Event("productsLoaded"));
+          }
+      }
+
+      function initializeSearch() {
+          const searchInput = document.getElementById("tabSearch");
+          const searchStatus = document.getElementById("searchStatus");
+          const noResults = document.getElementById("noResults");
+          const searchResults = document.getElementById("searchResults");
+          const initialMessage = document.getElementById("initialMessage");
+
+          let debounceTimer;
+
+          // **EVENT DELEGATION TO HANDLE DYNAMIC BUTTONS**
+          document.body.addEventListener("click", function (event) {
+              const button = event.target.closest(".category-btn");
+              if (!button || button.hasAttribute("clone-element")) return;
+
+              console.log("Category button clicked:", button.dataset.category);
+
+              // Remove active class from all buttons
+              document.querySelectorAll(".category-btn").forEach((btn) => {
+                  if (!btn.hasAttribute("clone-element")) {
+                      btn.classList.remove("active");
+                  }
+              });
+
+              // Add active class to clicked button
+              button.classList.add("active");
+
+              // Set active category
+              activeCategory = button.dataset.category;
+
+              // Filter based on current search term or show all setting
+              const searchValue = searchInput.value.trim();
+              if (searchValue.length > 0) {
+                  filterLocalData(searchValue);
+              } else if (showAllResults) {
+                  filterByCategory(activeCategory);
+              } else {
+                  hideAllResults();
+              }
+          });
+
+          // Search input handling
+          searchInput.addEventListener("input", function () {
+              const searchValue = this.value.trim();
+              clearTimeout(debounceTimer);
+
+              if (searchValue.length === 0) {
+                  searchStatus.textContent = "";
+
+                  if (showAllResults) {
+                      filterByCategory(activeCategory);
+                      noResults.style.display = "none";
+                  } else {
+                      searchResults.style.display = "none";
+                      initialMessage.style.display = "";
+                      noResults.style.display = "none";
+                  }
+                  return;
+              }
+
+              searchResults.style.display = "";
+              initialMessage.style.display = "none";
+              searchStatus.textContent = "Searching...";
+
+              debounceTimer = setTimeout(() => {
+                  filterLocalData(searchValue);
+              }, 500);
+          });
+      }
+
+
+
+      function hideAllResults() {
+        const searchResults = document.getElementById("searchResults");
+        const initialMessage = document.getElementById("initialMessage");
+        const categorySections = document.querySelectorAll(
+          ".category-section:not([clone-element])"
+        );
+        
+        // Hide all sections
+        categorySections.forEach(section => {
+          section.style.display = "none";
+        });
+        
+        // Hide search results, show initial message
+        searchResults.style.display = "none";
+        initialMessage.style.display = "";
+      }
+
+      function filterByCategory(category) {
+            console.log("Filtering by category:", category);
+            const categorySections = document.querySelectorAll(".category-section:not([clone-element])");
+            let visibleSections = 0;
+
+            categorySections.forEach((section) => {
+                const sectionCategory = section.querySelector(".group_title")?.textContent.trim();
+                const categoryId = section.getAttribute("data-category-id");
+                const searchTarget = section.querySelector("[data-search-target]");
+
+                // Ensure the section has a valid category ID
+                if (!categoryId) return;
+
+                // Fetch stored data
+                const categoryData = allLoadedData[categoryId] || [];
+
+                // Show section if:
+                // - "All" is selected
+                // - The selected category matches this section
+                // - Data exists for the section
+                if (category === "all" || category === sectionCategory) {
+                    if (categoryData.length > 0 || showAllResults) {
+                        console.log(`Showing section for category: ${categoryId}`);
+                        section.style.display = "";
+                        visibleSections++;
+
+                        // Populate with stored data if available
+                        if (categoryData.length > 0) {
+                            populateSearchTarget(searchTarget, categoryData);
+                        }
+                    } else {
+                        console.log(`Hiding section for category: ${categoryId} (No Data)`);
+                        section.style.display = "none";
+                    }
+                } else {
+                    section.style.display = "none";
+                }
+                
+            });
+
+            // Handle "No Results" message
+            const noResults = document.getElementById("noResults");
+            if (visibleSections === 0) {
+                noResults.style.display = "";
+            } else {
+                noResults.style.display = "none";
+            }
+        }
+
+
+      function filterLocalData(searchValue) {
+        console.log("Filtering local data for:", searchValue);
+        const searchTerm = searchValue.toLowerCase();
+        const searchStatus = document.getElementById("searchStatus");
+        const noResults = document.getElementById("noResults");
+        let categoriesWithResults = 0;
+
+        // Filter through loaded data
+        const categorySections = document.querySelectorAll(
+          ".category-section:not([clone-element])"
+        );
+
+        categorySections.forEach((section) => {
+          const sectionCategory = section
+            .querySelector(".group_title")
+            .textContent.trim();
+
+          // Skip if not matching active category filter
+          if (activeCategory !== "all" && activeCategory !== sectionCategory) {
+            section.style.display = "none";
+            return;
+          }
+
+          const searchTarget = section.querySelector("[data-search-target]");
+          if (!searchTarget) return;
+
+          const categoryId = section.getAttribute("data-category-id");
+          const categoryData = allLoadedData[categoryId] || [];
+          
+          // Filter data based on search term
+          const filteredData = categoryData.filter(item => 
+            item.test_name.toLowerCase().includes(searchTerm)
+          );
+          
+          if (filteredData && filteredData.length > 0) {
+            // Populate search target with filtered data
+            populateSearchTarget(searchTarget, filteredData);
+            
+            // Show this section
+            section.style.display = "";
+            categoriesWithResults++;
+          } else {
+            // Hide this section
+            section.style.display = "none";
+          }
+        });
+        
+        // Update search status
+        if (categoriesWithResults === 0) {
+          noResults.style.display = "";
+          searchStatus.textContent = "No matches found";
+        } else {
+          noResults.style.display = "none";
+          searchStatus.textContent = `Found in ${categoriesWithResults} ${
+            categoriesWithResults === 1 ? "category" : "categories"
+          }`;
+        }
+      }
+
+      function populateSearchTarget(searchTarget, data) {
+        if (!searchTarget) return;
+        
+        // Remove old items (except clone-element)
+        Array.from(searchTarget.children).forEach((child) => {
+          if (!child.hasAttribute("clone-element")) {
+            child.remove();
+          }
+        });
+        
+        // Clone template and update with results
+        const template = searchTarget.querySelector("[clone-element]");
+        if (!template) return;
+        
+        data.forEach((item) => {
+          const clone = template.cloneNode(true);
+          clone.removeAttribute("clone-element");
+
+          // Find all elements with data-bind
+          const bindElements = clone.querySelectorAll("[data-bind]");
+
+          // Also check the clone itself
+          if (clone.hasAttribute("data-bind")) {
+            bindElements.push(clone);
+          }
+
+          // Bind data to elements
+          bindElements.forEach((element) => {
+            const field = element.getAttribute("data-bind");
+            const value = item[field];
+
+            if (value !== undefined) {
+              if (
+                element.tagName === "INPUT" ||
+                element.tagName === "TEXTAREA"
+              ) {
+                element.value = value;
+              } else {
+                element.textContent = value;
+              }
+            }
+          });
+         
+
+          // Add the clone to the container
+          searchTarget.appendChild(clone);
+          clone.style.display = "";
+        });
+      }
+    </script>
+
+    <script>
+    //Handle Age input
+    function handleAgeInput() {
+      // select the radio element, get the data-rl-value
+      // set the input field value to the data-rl value
+      // Uncheck the radio element, any time onInput
+
+      const inputBoxes  = document.getElementById("ageInput");
+      const inputNumber  = inputBoxes.querySelector("input[type='number']");
+      const inputRadio  = inputBoxes.querySelectorAll("input[type='radio']");
+
+      inputRadio.forEach(input=> {
+        input.addEventListener('click', ()=> {
+          const dataRlValue = input.getAttribute('data-rl-value');
+          inputNumber.type = "text";
+          inputNumber.value = dataRlValue;
+          inputNumber.dispatchEvent(new Event('input', {bubbles: true}));
+        });
+      });
+
+      inputNumber.addEventListener("input", function() {
+       const inputValue = inputNumber.value.trim();
+       if(inputValue.length <= 0) {
+        inputNumber.type  = "number";
+       }
+       inputRadio.forEach(input=> {
+          const dataRlValue = input.getAttribute('data-rl-value');
+          if(inputValue === dataRlValue) {
+            input.checked = true;
+          }
+          else {
+            input.checked = false;
+          }
+       });
+      });
+    }
+    document.addEventListener("DOMContentLoaded", handleAgeInput);
+
+    // document.addEventListener("dbDataReady", validateForm);
+    let triggeredDbDataReady  =  false;
+    document.addEventListener("dbDataReady", () => {
+      if(!triggeredDbDataReady) {
+        // alert("JESUS IS LORD!!");
+        // reloadIt();
+        reloadIt();
+        PaymentHandler();
+        // Attach event listeners to all input and select elements
+        document.querySelectorAll("input, select").forEach((input) => {
+          input.addEventListener("input", updateObject);
+        });
+        triggeredDbDataReady = true;
+      }
+    });
+    document.addEventListener("DOMContentLoaded", initializeSearch);
+  </script>
+    <script>
+    const appntform = document.getElementById("appointmentForm");
+    
+
+    appntform.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let formData = new FormData(appntform);
+      if (window.paymentOptionChoosen === "paynow") {
+            formData.append("paid_full", "0");  //  0 for test paid in full
+            formData.append("test_paid", "1");  //  1 for test paid
+          } else if (window.paymentOptionChoosen === "paylater") {
+            formData.append("paid_full", "1");  //  1 for test not paid in full
+            formData.append("test_paid", "2");  //  0 for test not paid
+          }
+
+          formData.append("payment_reference_id", `${Date.now()}_staff`);
+          formData.append("balance_due", window.theBalanceDue);
+        
+          MyApp.submitForm("appointmentForm", "../phpHelper/bookTestAppointment.php", formData);
+      });
+
+    window.authSuccessHandler = function (data) {
+      if (data.success) {
+          document.getElementById("finishBtn").textContent = "Test booked successfully!!";
+          setTimeout(() => {
+            appntform.reset();
+            window.paymentOptionChoosen = null;
+            window.allProductPrice = 0;
+            window.theBalanceDue = null;
+            window.totalPrice = 0;
+            window.selectedItems = {};
+            document.getElementById("finishBtn").textContent = "Continue";
+            window.location.href = "newEntries.shtml";
+          }, 3000);
+      }
+    };
+  </script>
+    <script src="../assets/js/paymentHandler.js"></script>
+  </body>
+
+</html>

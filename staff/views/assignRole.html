@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | Assign Role</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/auth.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+
+    <style>
+      main {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+      .m_txt {
+        padding: 0.5rem 1rem;
+        background: var(--theme-dark-gradient);
+        animation: move 1s ease-in infinite;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      @keyframes move {
+        0% {
+          background-position: 100% 200%;
+        }
+        100% {
+          background-position: 0% 10%;
+        }
+      }
+      .m_txt span {
+        font-size: 1.12rem;
+        color: var(--bg-white);
+      }
+      .s_txt {
+        width: auto;
+        height: auto;
+        text-align: center;
+        padding: 0px 10px;
+      }
+      .s_txt span {
+        font-size: 0.9rem;
+        color: var(--text-light);
+      }
+
+      @media (min-width: 600px) {
+        body {
+          display: flex;
+          justify-content: center;
+        }
+        main {
+          width: 500px;
+        }
+        .m_txt span {
+          font-size: 1.4rem;
+        }
+        .s_txt span {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="m_txt">
+        <span>Waiting to assign role...</span>
+      </div>
+      <div class="s_txt">
+        <span
+          >Please wait while your role is assigned, or contact an administrator
+          if this takes too long.</span
+        >
+      </div>
+    </main>
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      async function getUserData() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+          console.log("User data fetched successfully!");
+          console.log("User Info:", userManager.getUser());
+          console.log("Roles:", userManager.getRoles());
+
+          if (userManager.isRoleExisting()) {
+            window.location.href = "../views/dashboard.shtml";
+          }
+        } else {
+          console.log("Failed to fetch user data.");
+        }
+      }
+
+      setInterval(() => {
+        getUserData();
+      }, 3000);
+    </script>
+  </body>
+</html>

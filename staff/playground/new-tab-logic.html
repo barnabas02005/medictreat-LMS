@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Categorized Search</title>
+
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      .tab {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .tab-search {
+        margin-bottom: 20px;
+        position: relative;
+      }
+      #tabSearch {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      .search-status {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        font-size: 12px;
+        color: #888;
+      }
+      .tab-cntrl {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .tab-cntrl button {
+        padding: 8px 16px;
+        border: 1px solid #ddd;
+        background: #f5f5f5;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      .tab-cntrl button.active {
+        background: #333;
+        color: white;
+      }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      .list-item {
+        padding: 0.8rem;
+        width: 100%;
+        background: #eee;
+        color: #333;
+        border-radius: 4px;
+      }
+      .group_title {
+        color: grey;
+        /* background-color: #444; */
+        padding: 8px 12px;
+        margin: 20px 0 10px 0;
+        display: block;
+        border-radius: 4px;
+        font-weight: bold;
+        position: sticky;
+        top: 0;
+      }
+      .category-section {
+        margin-bottom: 30px;
+        height: auto;
+        max-height: 400px;
+        overflow: auto;
+        scrollbar-width: none;
+      }
+      .no-results {
+        color: #888;
+        font-style: italic;
+        padding: 20px 0;
+      }
+      .initial-message {
+        color: #888;
+        font-style: italic;
+        padding: 20px 0;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="tab"
+      data-source="../api/dataQuery.php"
+      data-query='{"queryBuilder": {"table": {"name": "test_type", "dbKey": "comp"}, "select": ["*"]}}'
+      data-autoload="true"
+      data-show-all="false"
+    >
+      <div class="tab-search">
+        <input type="text" id="tabSearch" placeholder="Search tests..." />
+        <div id="searchStatus" class="search-status"></div>
+      </div>
+
+      <div class="tab-cntrl">
+        <button class="category-btn active" data-category="all">All</button>
+        <button
+          class="category-btn"
+          allow-dataset-update
+          clone-element
+          data-category="test_type_type"
+        >
+          <span data-bind="test_type_type"></span>
+        </button>
+      </div>
+
+      <div id="initialMessage" class="initial-message">
+        Enter a search term to view content
+      </div>
+
+      <div id="searchResults" style="display: none;">
+        <div class="category-section" allow-dataset-update clone-element data-category-id="test_type_id">
+          <span class="group_title" data-bind="test_type_type"></span>
+          <div
+            allow-dataset-update
+            class="list"
+            data-source="../api/dataQuery.php"
+            data-category-id="test_type_id"
+            data-query='{
+                "queryBuilder": {
+                  "table": {"name": "test_list", "dbKey": "comp"}, 
+                  "select": ["*"],
+                  "where": [
+                    {
+                      "field": "test_list.test_type",
+                      "operator": "=",
+                      "value": "{{test_type_id}}"
+                    }
+                  ]
+                }
+              }'
+            data-search-target
+            data-autoload="false"
+          >
+            <div class="list-item" clone-element>
+              <span data-bind="test_list_test_name"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="noResults" class="no-results" style="display: none">
+        No tests found matching your search.
+      </div>
+    </div>
+
+    <script>
+      // Global variable to track if test types are loaded
+      let testTypesLoaded = false;
+      let activeCategory = "all";
+      const searchTargets = [];
+      let showAllResults; // Will be set based on data-show-all attribute
+
+      // Directly listen for the dbDataReady event (emitted by populate.js)
+      document.addEventListener("dbDataReady", function () {
+        // Only run once when test types are first loaded
+        if (!testTypesLoaded) {
+          console.log("Test types loaded, initializing search...");
+          testTypesLoaded = true;
+
+          // Get showAllResults from data attribute
+          const tabElement = document.querySelector(".tab");
+          showAllResults = tabElement.getAttribute("data-show-all") === "true";
+          
+          // Initialize search functionality
+          initializeSearch();
+
+          // Now load data for each category section
+          const categorySections = document.querySelectorAll(
+            ".category-section:not([clone-element])"
+          );
+          categorySections.forEach((section) => {
+            const searchTarget = section.querySelector("[data-search-target]");
+            if (searchTarget) {
+              const categoryId = section.getAttribute("data-category-id");
+              console.log("Loading data for category ID:", categoryId);
+
+              // Store this search target for later use
+              searchTargets.push({
+                element: searchTarget,
+                categoryId: categoryId,
+                categoryName: section
+                  .querySelector(".group_title")
+                  .textContent.trim(),
+              });
+
+              // Parse and store query data
+              searchTarget._queryData = JSON.parse(
+                searchTarget.getAttribute("data-query")
+              );
+            }
+          });
+          
+          // Check if we should show all results by default
+          if (showAllResults) {
+            const searchResults = document.getElementById("searchResults");
+            const initialMessage = document.getElementById("initialMessage");
+            
+            // Show results, hide initial message
+            searchResults.style.display = "";
+            initialMessage.style.display = "none";
+            
+            // Load all category data
+            loadAllCategoryData();
+          }
+        }
+      });
+
+      function initializeSearch() {
+        const searchInput = document.getElementById("tabSearch");
+        const searchStatus = document.getElementById("searchStatus");
+        const categoryButtons = document.querySelectorAll(".category-btn");
+        const noResults = document.getElementById("noResults");
+        const searchResults = document.getElementById("searchResults");
+        const initialMessage = document.getElementById("initialMessage");
+
+        let debounceTimer;
+
+        // Handle category button clicks
+        categoryButtons.forEach((button) => {
+          if (!button.hasAttribute("clone-element")) {
+            // Only add listeners to real buttons
+            button.addEventListener("click", function () {
+              console.log("Category button clicked:", this.dataset.category);
+
+              // Remove active class from all buttons
+              categoryButtons.forEach((btn) => {
+                if (!btn.hasAttribute("clone-element")) {
+                  btn.classList.remove("active");
+                }
+              });
+
+              // Add active class to clicked button
+              this.classList.add("active");
+
+              // Set active category
+              activeCategory = this.dataset.category;
+
+              // Filter based on current search term or show all setting
+              const searchValue = searchInput.value.trim();
+              if (searchValue.length > 0) {
+                performSearch(searchValue);
+              } else if (showAllResults) {
+                filterByCategory(activeCategory);
+              }
+            });
+          }
+        });
+
+        // Search input handling
+        searchInput.addEventListener("input", function () {
+          const searchValue = this.value.trim();
+          clearTimeout(debounceTimer);
+
+          if (searchValue.length === 0) {
+            // Reset based on show all setting
+            searchStatus.textContent = "";
+            
+            if (showAllResults) {
+              // Show all based on active category
+              filterByCategory(activeCategory);
+              noResults.style.display = "none";
+            } else {
+              // Hide results, show initial message
+              searchResults.style.display = "none";
+              initialMessage.style.display = "";
+              noResults.style.display = "none";
+            }
+            return;
+          }
+
+          // Show search results container
+          searchResults.style.display = "";
+          initialMessage.style.display = "none";
+          searchStatus.textContent = "Searching...";
+
+          debounceTimer = setTimeout(() => {
+            performSearch(searchValue);
+          }, 500);
+        });
+      }
+
+      function loadAllCategoryData() {
+        console.log("Loading all category data");
+        const categorySections = document.querySelectorAll(
+          ".category-section:not([clone-element])"
+        );
+
+        categorySections.forEach((section) => {
+          // Check if category matches active filter
+          const sectionCategory = section
+            .querySelector(".group_title")
+            .textContent.trim();
+
+          if (activeCategory === "all" || activeCategory === sectionCategory) {
+            section.style.display = "";
+            
+            const searchTarget = section.querySelector("[data-search-target]");
+            if (!searchTarget) return;
+
+            // Get category ID from section
+            const categoryId = section.getAttribute("data-category-id");
+
+            // Create a query to get all items in this category
+            const query = {
+              queryBuilder: {
+                table: { name: "test_list", dbKey: "comp" },
+                select: ["*"],
+                where: [
+                  {
+                    field: "test_list.test_type",
+                    operator: "=",
+                    value: categoryId,
+                  },
+                ],
+              },
+            };
+
+            // Update data-query attribute
+            searchTarget.setAttribute("data-query", JSON.stringify(query));
+
+            // Fetch data for this category
+            fetch("../api/dataQuery.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(query),
+            })
+              .then((response) => response.json())
+              .then((data) => {
+                console.log(
+                  `Data for category ${sectionCategory}:`,
+                  data
+                );
+
+                // Remove old items (except clone-element)
+                Array.from(searchTarget.children).forEach((child) => {
+                  if (!child.hasAttribute("clone-element")) {
+                    child.remove();
+                  }
+                });
+
+                // Clone template and update with results
+                if (data && data.length > 0) {
+                  const template = searchTarget.querySelector("[clone-element]");
+
+                  data.forEach((item) => {
+                    const clone = template.cloneNode(true);
+                    clone.removeAttribute("clone-element");
+
+                    // Find all elements with data-bind
+                    const bindElements = clone.querySelectorAll("[data-bind]");
+
+                    // Also check the clone itself
+                    if (clone.hasAttribute("data-bind")) {
+                      bindElements.push(clone);
+                    }
+
+                    // Bind data to elements
+                    bindElements.forEach((element) => {
+                      const field = element.getAttribute("data-bind");
+                      const value = item[field];
+
+                      if (value !== undefined) {
+                        if (
+                          element.tagName === "INPUT" ||
+                          element.tagName === "TEXTAREA"
+                        ) {
+                          element.value = value;
+                        } else {
+                          element.textContent = value;
+                        }
+                      }
+                    });
+
+                    // Add the clone to the container
+                    searchTarget.appendChild(clone);
+                    clone.style.display = "";
+                  });
+                }
+              })
+              .catch((error) => {
+                console.error("Error fetching category data:", error);
+              });
+          } else {
+            section.style.display = "none";
+          }
+        });
+      }
+
+      function filterByCategory(category) {
+        console.log("Filtering by category:", category);
+        const categorySections = document.querySelectorAll(
+          ".category-section:not([clone-element])"
+        );
+
+        categorySections.forEach((section) => {
+          const sectionCategory = section
+            .querySelector(".group_title")
+            .textContent.trim();
+
+          if (category === "all" || category === sectionCategory) {
+            section.style.display = "";
+          } else {
+            section.style.display = "none";
+          }
+        });
+      }
+
+      function performSearch(searchValue) {
+        console.log("Performing search for:", searchValue);
+        const searchTerm = `%${searchValue}%`;
+        const searchStatus = document.getElementById("searchStatus");
+        const noResults = document.getElementById("noResults");
+        const searchResults = document.getElementById("searchResults");
+        const initialMessage = document.getElementById("initialMessage");
+
+        let pendingRequests = 0;
+        let categoriesWithResults = 0;
+
+        // Display searching status
+        searchStatus.textContent = "Searching...";
+        
+        // Show search results container, hide initial message
+        searchResults.style.display = "";
+        initialMessage.style.display = "none";
+
+        // Get all category sections
+        const categorySections = document.querySelectorAll(
+          ".category-section:not([clone-element])"
+        );
+
+        categorySections.forEach((section) => {
+          const sectionCategory = section
+            .querySelector(".group_title")
+            .textContent.trim();
+
+          // Skip if not matching active category filter
+          if (activeCategory !== "all" && activeCategory !== sectionCategory) {
+            section.style.display = "none";
+            return;
+          }
+
+          const searchTarget = section.querySelector("[data-search-target]");
+          if (!searchTarget) return;
+
+          // Get category ID from section
+          const categoryId = section.getAttribute("data-category-id");
+
+          // Create a new query with search term
+          const query = {
+            queryBuilder: {
+              table: { name: "test_list", dbKey: "comp" },
+              select: ["*"],
+              where: [
+                {
+                  field: "test_list.test_name",
+                  operator: "LIKE",
+                  value: searchTerm,
+                },
+                {
+                  field: "test_list.test_type",
+                  operator: "=",
+                  value: categoryId,
+                },
+              ],
+            },
+          };
+
+          // Update data-query attribute
+          searchTarget.setAttribute("data-query", JSON.stringify(query));
+
+          // Manually fetch and process the data
+          pendingRequests++;
+
+          // Direct fetch to avoid relying on processTemplate which might not be working correctly
+          fetch("../api/dataQuery.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(query),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              console.log(
+                `Search results for category ${sectionCategory}:`,
+                data
+              );
+
+              // Remove old items (except clone-element)
+              Array.from(searchTarget.children).forEach((child) => {
+                if (!child.hasAttribute("clone-element")) {
+                  child.remove();
+                }
+              });
+
+              // Clone template and update with results
+              if (data && data.length > 0) {
+                const template = searchTarget.querySelector("[clone-element]");
+
+                data.forEach((item) => {
+                  const clone = template.cloneNode(true);
+                  clone.removeAttribute("clone-element");
+
+                  // Find all elements with data-bind
+                  const bindElements = clone.querySelectorAll("[data-bind]");
+
+                  // Also check the clone itself
+                  if (clone.hasAttribute("data-bind")) {
+                    bindElements.push(clone);
+                  }
+
+                  // Bind data to elements
+                  bindElements.forEach((element) => {
+                    const field = element.getAttribute("data-bind");
+                    const value = item[field];
+
+                    if (value !== undefined) {
+                      if (
+                        element.tagName === "INPUT" ||
+                        element.tagName === "TEXTAREA"
+                      ) {
+                        element.value = value;
+                      } else {
+                        element.textContent = value;
+                      }
+                    }
+                  });
+
+                  // Add the clone to the container
+                  searchTarget.appendChild(clone);
+                  clone.style.display = "";
+                });
+
+                // Show this category
+                section.style.display = "";
+                categoriesWithResults++;
+              } else {
+                // Hide this category if no results
+                section.style.display = "none";
+              }
+            })
+            .catch((error) => {
+              console.error("Error fetching search results:", error);
+            })
+            .finally(() => {
+              pendingRequests--;
+
+              // When all requests are complete, update UI
+              if (pendingRequests === 0) {
+                // Show/hide no results message
+                if (categoriesWithResults === 0) {
+                  noResults.style.display = "";
+                  searchStatus.textContent = "No matches found";
+                } else {
+                  noResults.style.display = "none";
+                  searchStatus.textContent = `Found in ${categoriesWithResults} ${
+                    categoriesWithResults === 1 ? "category" : "categories"
+                  }`;
+                }
+              }
+            });
+        });
+      }
+    </script>
+
+    <script src="../assets/js/populate.js"></script>
+  </body>
+</html>

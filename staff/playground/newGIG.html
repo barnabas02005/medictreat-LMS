@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dynamic Conditional HTML</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .example {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Conditional Rendering</h1>
+
+  <div class="example">
+    <h2>Counter Demo</h2>
+    <p>Counter: <span id="countDisplay">0</span></p>
+    <button onclick="updateCounter(1)">+1</button>
+    <button onclick="updateCounter(-1)">-1</button>
+
+    <!-- Conditional templates -->
+    <template data-if="3>=1">
+      <p>Counter is exactly zero.</p>
+    </template>
+    <template data-else-if="{{counter}} > 0 && counter <= 5">
+      <p>Counter is between 1 and 5</p>
+    </template>
+    <template data-else-if="{{counter}} > 5">
+      <p>Counter is greater than 5!</p>
+    </template>
+    <template data-else>
+      <p>Counter is negative</p>
+    </template>
+  </div>
+
+  <div class="example">
+    <h2>User Greeting</h2>
+    <template data-if="{{user.loggedIn}}">
+      <p>Welcome back, {{user.name}}!</p>
+      <p>Your Email Address is {{user.email}}</p>
+      <b>{{user.time}}</b>
+    </template>
+    <template data-else>
+      <p>Please log in.</p>
+    </template>
+  </div>
+
+  <script>
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+    const day = String(today.getDate()).padStart(2, '0');
+
+    const formatted = `${year}-${month}-${day}`;
+    // Context (data used in {{ }})
+    window.counter = 0;
+    window.user = {
+      loggedIn: true,
+      name: "Alex",
+      email: "Alex@gmail.com",
+      time: formatted
+    };
+
+    // Update and refresh logic
+    function updateCounter(change) {
+      window.counter += change;
+      document.getElementById("countDisplay").textContent = window.counter;
+      DirectConditional.refresh();
+    }
+
+    // ---- DirectConditional Library ----
+    (function () {
+      const context = window;
+
+      function evaluateExpression(expr) {
+        const raw = expr.replace(/{{(.*?)}}/g, (_, code) => {
+          try {
+            return Function("with(this) { return " + code + " }").call(context);
+          } catch {
+            return "";
+          }
+        });
+        try {
+          return Function("with(this) { return " + raw + " }").call(context);
+        } catch {
+          return false;
+        }
+      }
+
+      function replacePlaceholdersInText(el) {
+        const nodes = el.querySelectorAll("*");
+        for (let node of nodes) {
+          for (let child of node.childNodes) {
+            if (child.nodeType === 3 && child.textContent.includes("{{")) {
+              child.textContent = child.textContent.replace(/{{(.*?)}}/g, (_, code) => {
+                try {
+                  return Function("with(this) { return " + code + " }").call(context);
+                } catch {
+                  return "";
+                }
+              });
+            }
+          }
+        }
+      }
+
+      function processConditionals(scope = document) {
+        const allTemplates = scope.querySelectorAll('template[data-if], template[data-else-if], template[data-else]');
+        const visited = new Set();
+
+        allTemplates.forEach(tpl => {
+          if (visited.has(tpl)) return;
+
+          const chain = [];
+          let el = tpl;
+
+          while (el && (el.hasAttribute('data-if') || el.hasAttribute('data-else-if') || el.hasAttribute('data-else'))) {
+            chain.push(el);
+            visited.add(el);
+            el = el.nextElementSibling;
+          }
+
+          const parent = chain[0].parentNode;
+          const old = parent.querySelector('[data-rendered]');
+          if (old) old.remove();
+
+          for (const t of chain) {
+            const cond = t.getAttribute('data-if') || t.getAttribute('data-else-if');
+            if (t.hasAttribute('data-else') || evaluateExpression(cond)) {
+              const rendered = document.createElement('div');
+              rendered.setAttribute('data-rendered', '');
+              const clone = t.content.cloneNode(true);
+              rendered.appendChild(clone);
+              parent.appendChild(rendered);
+              replacePlaceholdersInText(rendered);
+              break;
+            }
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => processConditionals());
+      } else {
+        processConditionals();
+      }
+
+      window.DirectConditional = {
+        refresh: () => processConditionals()
+      };
+    })();
+  </script>
+</body>
+</html>

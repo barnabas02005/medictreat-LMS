@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dynamic Views Example</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Card View Section -->
+    <section id="card-view">
+      <div class="template skeleton-loader card">
+        <div class="img-placeholder" data-field="img_url"></div>
+        <h3 data-field="title">Loading title...</h3>
+        <p data-field="description">Loading description...</p>
+        <button class="action-btn">Save / Delete</button>
+      </div>
+    </section>
+
+    <!-- List View Section -->
+    <section id="list-view">
+      <div class="template skeleton-loader list">
+        <h4 data-field="test_name">Loading title...</h4>
+        <p data-field="test_type">Loading description...</p>
+      </div>
+    </section>
+
+    <!-- Tabs View Section -->
+    <section id="tabs-view">
+      <div class="template skeleton-loader tab">
+        <div class="tab-header" data-field="tab_title">
+          Loading tab title...
+        </div>
+        <div class="tab-content" data-field="tab_content">
+          Loading tab content...
+        </div>
+      </div>
+    </section>
+
+    <script src="../assets/js/populate.js"></script>
+    <script>
+      populateData("articles.php", "list-view");
+    </script>
+  </body>
+</html>

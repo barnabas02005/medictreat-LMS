@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | Staff Dashboard</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+
+    <!-- Not needed always -->
+
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      async function checkUserAuthen() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+          if (!userManager.isRoleExisting()) {
+            window.location.href = `../views/assignRole.html?reason=Noroleassigned`;
+          }
+        }
+      }
+
+      const isFetched = await userManager.fetchUserData();
+
+      if (!isFetched) {
+        window.location.href = `../views/signin.html`;
+        console.log("Failed to fetch user data.");
+      }
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        userManager.logout();
+      });
+
+      setInterval(() => {
+        checkUserAuthen();
+      }, 3000);
+    </script>
+  </head>
+
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac">
+          <section id="one">
+            <div class="left_sec">
+              <div class="cnt greetings">
+                <div class="greet_name">
+                  <span class="greet_name_cnt">
+                    <span
+                      data-if="{{hour}} >= 5 && {{hour}} < 12">Good
+                      morning,</span>
+                    <span
+                      class="am-pm-greet"
+                      data-else-if="{{hour}} >= 12 && {{hour}} < 17">Good
+                      afternoon,</span>
+                    <span
+                      class="am-pm-greet"
+                      data-else-if="{{hour}} >= 17 && {{hour}} < 21">Good
+                      evening,</span>
+                    <span data-else>Hey 👋🏽,</span>
+                  </span>
+                    <span data-if="{{user.displayname}} !== ''" data-user="displayname"
+                      class="the_name"></span>
+                      <span data-else data-user="fullname"
+                      class="the_name"></span>
+                    
+                </div>
+                <div class="role">
+                  <div class="iconvg" id="logoutButton">
+                    <!-- Title: “Sun SVG Vector”
+                      Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                    -->
+                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="6" stroke-width="1.5" />
+                      <path
+                        d="M12 2V3"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                      <path
+                        d="M12 21V22"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                      <path
+                        d="M22 12L21 12"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                      <path
+                        d="M3 12L2 12"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                      <path
+                        d="M19.0708 4.92969L18.678 5.32252"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                      <path
+                        d="M5.32178 18.6777L4.92894 19.0706"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                      <path
+                        d="M19.0708 19.0703L18.678 18.6775"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                      <path
+                        d="M5.32178 5.32227L4.92894 4.92943"
+                        stroke-width="1.5"
+                        stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span placeholder-data>{{formatDate}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="right_sec">
+              <!-- <div class="action_btn">
+              <button>
+                <span>Create Appointments</span>
+              </button>
+            </div> -->
+            </div>
+          </section>
+          <section id="two">
+            <div class="cards center">
+              <div class="card">
+                <div class="up_card">
+                  <div class="left">
+                    <div class="card_up_left_icon">
+                      <!-- Title: “User Rounded SVG Vector”
+                      Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                    -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="6" r="4" stroke-width="1.5" />
+                        <ellipse
+                          cx="12"
+                          cy="17"
+                          rx="7"
+                          ry="4"
+                          stroke-width="1.5" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="right">
+                    <div class="tag"></div>
+                  </div>
+                </div>
+                <div class="down_card">
+                  <div class="name_card">
+                    <span>Total Patient</span>
+                  </div>
+                  <div
+                    id="totalPCount"
+                    class="count_result"
+                    data-source="../api/dataQuery.php"
+                    data-query='{
+                  "queryBuilder": {
+                      "table": {"name": "patient_list", "dbKey": "patient"},
+                      "select": ["COUNT(*) AS total_count"]
+                  }
+               }'>
+                    <span
+                      class="skeleton-loader inLflex"
+                      data-bind="total_count"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="card in_progress">
+                <div class="up_card">
+                  <div class="left">
+                    <div class="card_up_left_icon">
+                      <!-- Title: “Bonfire SVG Vector”
+                      Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                    -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M18 8.80745C18 13.7615 13.7333 15 11.6 15C9.73333 15 6 13.7615 6 8.80745C6 6.71017 7.20839 5.35826 8.26099 4.65274C8.79638 4.29388 9.48354 4.55201 9.57296 5.17624C9.75127 6.421 10.8777 7.34944 11.5596 6.27998C12.1424 5.36614 12.3529 4.13169 12.3529 3.38896C12.3529 2.28965 13.503 1.59108 14.4009 2.2646C16.1512 3.5774 18 5.776 18 8.80745Z"
+                          stroke-width="1.5" />
+                        <path
+                          d="M20 15L4 22"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M4 15L9 17.1875M20 22L14.5 19.5938"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M15 10C14.8 10.6667 13.92 12 12 12"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="right">
+                    <div class="tag"></div>
+                  </div>
+                </div>
+                <div class="down_card">
+                  <div class="name_card">
+                    <span>In progress</span>
+                  </div>
+                  <div
+                    class="count_result"
+                    data-source="../api/getTestStatus.php?status=10">
+                    <span
+                      class="skeleton-loader inLflex"
+                      data-bind="count"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="card pending">
+                <div class="up_card">
+                  <div class="left">
+                    <div class="card_up_left_icon">
+                      <!-- Title: “Hourglass SVG Vector”
+                      Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                    -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M12 12L9.0423 14.9289C6.11981 17.823 4.65857 19.27 5.06765 20.5185C5.10282 20.6258 5.14649 20.7302 5.19825 20.8307C5.80046 22 7.86697 22 12 22C16.133 22 18.1995 22 18.8017 20.8307C18.8535 20.7302 18.8972 20.6258 18.9323 20.5185C19.3414 19.27 17.8802 17.823 14.9577 14.9289L12 12ZM12 12L14.9577 9.07107C17.8802 6.177 19.3414 4.72997 18.9323 3.48149C18.8972 3.37417 18.8535 3.26977 18.8017 3.16926C18.1995 2 16.133 2 12 2C7.86697 2 5.80046 2 5.19825 3.16926C5.14649 3.26977 5.10282 3.37417 5.06765 3.48149C4.65857 4.72997 6.11981 6.177 9.0423 9.07107L12 12Z"
+                          stroke-width="1.5" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="right">
+                    <div class="tag"></div>
+                  </div>
+                </div>
+                <div class="down_card">
+                  <div class="name_card">
+                    <span>Pending</span>
+                  </div>
+                  <div
+                    class="count_result"
+                    data-source="../api/getTestStatus.php?status=22">
+                    <span
+                      class="skeleton-loader inLflex"
+                      data-bind="count"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="card completed">
+                <div class="up_card">
+                  <div class="left">
+                    <div class="card_up_left_icon">
+                      <!-- Title: “Verified Check SVG Vector”
+                      Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                      Source: “svgrepo.com“— https://www.svgrepo.com/
+                      License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                    -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.78133 3.89027C10.3452 3.40974 10.6271 3.16948 10.9219 3.02859C11.6037 2.70271 12.3963 2.70271 13.0781 3.02859C13.3729 3.16948 13.6548 3.40974 14.2187 3.89027C14.4431 4.08152 14.5553 4.17715 14.6752 4.25747C14.9499 4.4416 15.2584 4.56939 15.5828 4.63344C15.7244 4.66139 15.8713 4.67312 16.1653 4.69657C16.9038 4.7555 17.273 4.78497 17.5811 4.89378C18.2936 5.14546 18.8541 5.70591 19.1058 6.41844C19.2146 6.72651 19.244 7.09576 19.303 7.83426C19.3264 8.12819 19.3381 8.27515 19.3661 8.41669C19.4301 8.74114 19.5579 9.04965 19.7421 9.32437C19.8224 9.44421 19.918 9.55642 20.1093 9.78084C20.5898 10.3447 20.8301 10.6267 20.971 10.9214C21.2968 11.6032 21.2968 12.3958 20.971 13.0776C20.8301 13.3724 20.5898 13.6543 20.1093 14.2182C19.918 14.4426 19.8224 14.5548 19.7421 14.6747C19.5579 14.9494 19.4301 15.2579 19.3661 15.5824C19.3381 15.7239 19.3264 15.8709 19.303 16.1648C19.244 16.9033 19.2146 17.2725 19.1058 17.5806C18.8541 18.2931 18.2936 18.8536 17.5811 19.1053C17.273 19.2141 16.9038 19.2435 16.1653 19.3025C15.8713 19.3259 15.7244 19.3377 15.5828 19.3656C15.2584 19.4297 14.9499 19.5574 14.6752 19.7416C14.5553 19.8219 14.4431 19.9175 14.2187 20.1088C13.6548 20.5893 13.3729 20.8296 13.0781 20.9705C12.3963 21.2963 11.6037 21.2963 10.9219 20.9705C10.6271 20.8296 10.3452 20.5893 9.78133 20.1088C9.55691 19.9175 9.44469 19.8219 9.32485 19.7416C9.05014 19.5574 8.74163 19.4297 8.41718 19.3656C8.27564 19.3377 8.12868 19.3259 7.83475 19.3025C7.09625 19.2435 6.72699 19.2141 6.41893 19.1053C5.7064 18.8536 5.14594 18.2931 4.89427 17.5806C4.78546 17.2725 4.75599 16.9033 4.69706 16.1648C4.6736 15.8709 4.66188 15.7239 4.63393 15.5824C4.56988 15.2579 4.44209 14.9494 4.25796 14.6747C4.17764 14.5548 4.08201 14.4426 3.89076 14.2182C3.41023 13.6543 3.16997 13.3724 3.02907 13.0776C2.7032 12.3958 2.7032 11.6032 3.02907 10.9214C3.16997 10.6266 3.41023 10.3447 3.89076 9.78084C4.08201 9.55642 4.17764 9.44421 4.25796 9.32437C4.44209 9.04965 4.56988 8.74114 4.63393 8.41669C4.66188 8.27515 4.6736 8.12819 4.69706 7.83426C4.75599 7.09576 4.78546 6.72651 4.89427 6.41844C5.14594 5.70591 5.7064 5.14546 6.41893 4.89378C6.72699 4.78497 7.09625 4.7555 7.83475 4.69657C8.12868 4.67312 8.27564 4.66139 8.41718 4.63344C8.74163 4.56939 9.05014 4.4416 9.32485 4.25747C9.4447 4.17715 9.55691 4.08152 9.78133 3.89027Z"
+                          stroke-width="1.5" />
+                        <path
+                          d="M8.5 12.5L10.5 14.5L15.5 9.5"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="right">
+                    <div class="tag"></div>
+                  </div>
+                </div>
+                <div class="down_card">
+                  <div class="name_card">
+                    <span>Completed</span>
+                  </div>
+                  <div
+                    class="count_result"
+                    data-source="../api/getTestStatus.php"
+                    data-params='{"status":"8"}'>
+                    <span
+                      class="skeleton-loader inLflex"
+                      data-bind="count"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="new_test_patient" data-role="3,4">
+            <div class="surround_cnt">
+              <div class="left_scnt">
+                <div class="mjr_txt_scnt">
+                  <span>📌 Test Appointment</span>
+                </div>
+                <div class="sub_txt_scnt">
+                  <span> Let's keep things organized and flowing! 🚀 </span>
+                </div>
+              </div>
+              <div class="right_scnt">
+                <div class="newTP_btn">
+                  <button page-link="newEntries.shtml">
+                    <div class="iconvg">
+                      <!-- Title: “Document Add SVG Vector”
+                        Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                        Source: “svgrepo.com“— https://www.svgrepo.com/
+                        License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                      -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M18.18 8.03933L18.6435 7.57589C19.4113 6.80804 20.6563 6.80804 21.4241 7.57589C22.192 8.34374 22.192 9.58868 21.4241 10.3565L20.9607 10.82M18.18 8.03933C18.18 8.03933 18.238 9.02414 19.1069 9.89309C19.9759 10.762 20.9607 10.82 20.9607 10.82M18.18 8.03933L13.9194 12.2999C13.6308 12.5885 13.4865 12.7328 13.3624 12.8919C13.2161 13.0796 13.0906 13.2827 12.9882 13.4975C12.9014 13.6797 12.8368 13.8732 12.7078 14.2604L12.2946 15.5L12.1609 15.901M20.9607 10.82L16.7001 15.0806C16.4115 15.3692 16.2672 15.5135 16.1081 15.6376C15.9204 15.7839 15.7173 15.9094 15.5025 16.0118C15.3203 16.0986 15.1268 16.1632 14.7396 16.2922L13.5 16.7054L13.099 16.8391M13.099 16.8391L12.6979 16.9728C12.5074 17.0363 12.2973 16.9867 12.1553 16.8447C12.0133 16.7027 11.9637 16.4926 12.0272 16.3021L12.1609 15.901M13.099 16.8391L12.1609 15.901"
+                          stroke-width="1.5" />
+                        <path
+                          d="M8 13H10.5"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M8 9H14.5"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M8 17H9.5"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M19.8284 3.17157C18.6569 2 16.7712 2 13 2H11C7.22876 2 5.34315 2 4.17157 3.17157C3 4.34315 3 6.22876 3 10V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C20.7715 19.8853 20.9554 18.4796 20.9913 16"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                      </svg>
+                    </div>
+                    <span>New Test Booking</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section style="display: none;" id="new_test_patient" data-role="1,2,3">
+            <div class="surround_cnt">
+              <div class="left_scnt">
+                <div class="mjr_txt_scnt">
+                  <span>📌 Test Entry</span>
+                </div>
+                <div class="sub_txt_scnt">
+                  <span> Let's keep things organized and flowing! 🚀 </span>
+                </div>
+              </div>
+              <div class="right_scnt">
+                <div class="newTP_btn">
+                  <button style="background: var(--pending)">
+                    <div class="iconvg">
+                      <!-- Title: “Document Add SVG Vector”
+                        Author: “Solar Icons“— https://www.svgrepo.com/author/Solar%20Icons/
+                        Source: “svgrepo.com“— https://www.svgrepo.com/
+                        License: “CC Attribution License”— https://www.svgrepo.com/page/licensing#CC%20Attribution 
+                      -->
+                      <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M18.18 8.03933L18.6435 7.57589C19.4113 6.80804 20.6563 6.80804 21.4241 7.57589C22.192 8.34374 22.192 9.58868 21.4241 10.3565L20.9607 10.82M18.18 8.03933C18.18 8.03933 18.238 9.02414 19.1069 9.89309C19.9759 10.762 20.9607 10.82 20.9607 10.82M18.18 8.03933L13.9194 12.2999C13.6308 12.5885 13.4865 12.7328 13.3624 12.8919C13.2161 13.0796 13.0906 13.2827 12.9882 13.4975C12.9014 13.6797 12.8368 13.8732 12.7078 14.2604L12.2946 15.5L12.1609 15.901M20.9607 10.82L16.7001 15.0806C16.4115 15.3692 16.2672 15.5135 16.1081 15.6376C15.9204 15.7839 15.7173 15.9094 15.5025 16.0118C15.3203 16.0986 15.1268 16.1632 14.7396 16.2922L13.5 16.7054L13.099 16.8391M13.099 16.8391L12.6979 16.9728C12.5074 17.0363 12.2973 16.9867 12.1553 16.8447C12.0133 16.7027 11.9637 16.4926 12.0272 16.3021L12.1609 15.901M13.099 16.8391L12.1609 15.901"
+                          stroke-width="1.5" />
+                        <path
+                          d="M8 13H10.5"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M8 9H14.5"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M8 17H9.5"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                        <path
+                          d="M19.8284 3.17157C18.6569 2 16.7712 2 13 2H11C7.22876 2 5.34315 2 4.17157 3.17157C3 4.34315 3 6.22876 3 10V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C20.7715 19.8853 20.9554 18.4796 20.9913 16"
+                          stroke-width="1.5"
+                          stroke-linecap="round" />
+                      </svg>
+                    </div>
+                    <span>New Record</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- <span placeholder-data>Member Name: {{user.fullname}}</span> -->
+          <!--- GOD IS GOOD ALL THE TIME, I CHOOSE RIGHTEOUSNESS-->
+          <section id="three">
+            <div class="section_details">
+              <div class="head">
+                <span>📄 Patient list</span>
+              </div>
+              <div class="description">
+                <span>Today’s Patient Log – Vital Stats and Updates</span>
+              </div>
+            </div>
+            <div class="table">
+              <div class="table_control"></div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Test</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody data-source="../api/dataQuery.php"
+                  data-query='{
+                    "queryBuilder": {
+                        "table": {"name": "booked_test", "dbKey": "comp"},
+                        "select": ["*"],
+                        "joins": [
+                            {"type": "INNER", "table": {"name": "patient_list", "dbKey": "patient"}, "on": "patient_list.patient_id = booked_test.patient_id"},
+                            {"type": "INNER", "table": {"name": "test_list", "dbKey": "comp"}, "on": "booked_test.test_id = test_list.id"}
+                        ],
+                        "where": [
+                            {"field": "booked_test.test_paid", "operator": "!=", "value": "0"}
+                        ],
+                        "orderBy": "booked_test.date_booked",
+                        "orderDir": "DESC"
+                    }
+                }'>
+                  <tr
+                    class="template-item"
+                    clone-element>
+                    <td>
+                      <span
+                        class="contnt skeleton-loader"
+                        data-bind="booked_test_id"></span>
+                    </td>
+                    <td class="p_dtails">
+                      <div
+                        allow-dataset-update
+                        class="avatar_pimg"
+                        data-color="patient_list_gradient_color"></div>
+                      <span
+                        class="name contnt skeleton-loader"
+                        data-bind="patient_list_fullname"></span>
+                    </td>
+                    <td>
+                      <span
+                        class="contnt skeleton-loader"
+                        data-bind="test_list_test_name"></span>
+                    </td>
+                    <td>
+                      <span class="contnt" data-status="booked_test_status">
+                        <!-- <span placeholder-data>{{booked_test_status}}</span> -->
+                        <span
+                          class="status activing"
+                          data-if="{{booked_test_status}} == 1">Active</span>
+                        <span
+                          class="status pending"
+                          data-else-if="{{booked_test_status}} == 22">Pending</span>
+                        <span
+                          class="status in_progress"
+                          data-else-if="{{booked_test_status}} == 10">In
+                          Progress</span>
+                        <span
+                          class="status completed"
+                          data-else-if="{{booked_test_status}} == 8">Completed</span>
+                        <span class="status" data-else>Not defined</span>
+                      </span>
+                    </td>
+                    <td id="dateTable">
+                      <!-- <span>Mon, Feb 14, 2025</span> -->
+                      <span placeholder-data>{{
+                        formatDateTime(booked_test_date_booked)
+                        }}</span>
+                      <!-- <span data-if="tDay.hour === 19">GOD IS GOOD</span>
+                      <span data-else>GOD IS GOOD All the time</span> -->
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- REAL MODALS starts -->
+        <!--#include virtual="../includes/realmodals.html" -->
+        <!-- REAL MODALS ends -->
+
+        <!--#include virtual="../includes/rightpane.html" -->
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomtab.html" -->
+    <!--#include virtual="../includes/bottomsheet.html" -->
+
+    <!--#include virtual="../includes/footer.html" -->
+    <script>
+
+    </script>
+    <script defer>
+      const modalConfig = [
+        {
+          menuOpen: document.getElementById("sideBarOpen"),
+          menuClose: document.getElementById("sideBarClose"),
+          modal: document.getElementById("sideBar"),
+          shiftBodyClasses: [
+            "page_actual_content",
+            "smscrn_mobile-top-tab",
+            "bottom-tab",
+          ],
+          position: "sides_lf_T_rt",
+          modalId: "sideBar",
+        },
+        {
+          menuOpen: document.getElementById("rightSideBarOpen"),
+          menuClose: document.getElementById("rightSideBarClose"),
+          modal: document.getElementById("rightSideBar"),
+          shiftBodyClasses: ["left_page_ac"],
+          position: "sides_rt_T_lf",
+          modalId: "rightSideBar",
+        },
+        {
+          menuOpen: document.getElementById("newEntries"),
+          menuClose: document.getElementById("bottomSheetClose"),
+          modal: document.getElementById("bottomSheet"),
+          shiftBodyClasses: ["bottom-tab"],
+          position: "sides_rt_T_lf",
+          modalId: "newEntries",
+        },
+      ];
+    </script>
+    <script src="../assets/js/populate.js"></script>
+    <script src="../assets/js/updateTestStatus.js"></script>
+    <script>
+      // setInterval(async function () {
+      //   await processTemplate(totalPCount);
+      // }, 2000);
+      // document.addEventListener("dbDataReady", initializeTabs);
+
+
+      // const context = {
+      //   tDay: {
+      //     hour: new Date().getHours(),
+      //   },
+      //   formatDate: getTodaysDataFormatted,
+      // };
+      // handleConditionalRenderingWithProtection(
+      //   document.querySelector(".greet_name_cnt"),
+      //   context
+      // );
+      // processPlaceholderDataWithProtection(document.querySelector(".greet_name_cnt"), context);
+
+
+      // window.tDay = {
+      //   hour: new Date().getHours(),
+      // };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+/* TOP NAV */
+.smscrn_mobile-top-tab {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .smscrn_mobile-top-tab {
+    display: flex;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    left: 0;
+    /* background-color: blue; */
+  }
+  .smscrn_mobile-top-tab .left_smscrn {
+    width: 10%;
+    height: auto;
+    /* background-color: red; */
+  }
+  .left_smscrn .web_app_icon {
+    height: 100%;
+    width: 100%;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* background: green; */
+  }
+  .left_smscrn .web_app_icon svg {
+    height: 200px;
+    width: 200px;
+    position: absolute;
+  }
+  .smscrn_mobile-top-tab .right_smscrn {
+    height: auto;
+    width: 80%;
+    padding: 0.2rem;
+    /* margin-top: 0.9rem; */
+    background: var(--slick-white);
+    border-radius: 16px;
+    display: flex;
+  }
+  .right_smscrn .left_right_smscrn {
+    width: 25%;
+    height: auto;
+    padding: 0.6rem;
+    /* background: red; */
+  }
+  .right_smscrn .center_right_smscrn {
+    width: 35%;
+    height: auto;
+    padding: 0.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background: blue; */
+  }
+  .right_smscrn .right_right_smscrn {
+    width: 40%;
+    height: auto;
+    padding: 0.6rem;
+    /* background: burlywood; */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+  .right_smscrn .icon {
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.6s background ease-in-out;
+  }
+  .right_smscrn .icon:hover {
+    background: var(--off-white);
+  }
+  .right_smscrn .icon.not_rendered {
+    background: var(--off-white);
+  }
+  .right_smscrn .icon svg {
+    height: 80%;
+    width: 80%;
+    stroke: var(--svg-icon-light);
+    position: absolute;
+  }
+  .right_smscrn .icon img {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  .left_right_smscrn .icon {
+    padding: 1.4rem;
+    width: 10px;
+  }
+  .center_right_smscrn .icon {
+    padding: 0.6rem;
+    width: 80%;
+  }
+  .right_right_smscrn .icon {
+    padding: 1rem;
+    width: 10px;
+    border-radius: 50%;
+  }
+  .right_right_smscrn .icon.account {
+    padding: 1.14rem;
+    background: var(--theme-dark-gradient);
+  }
+  .right_right_smscrn .icon.right_sidebar {
+    padding: 1.2rem;
+    margin-left: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .right_smscrn .left_right_smscrn {
+    width: 30%;
+    /* background: red; */
+  }
+  .right_smscrn .center_right_smscrn {
+    width: 35%;
+  }
+  .right_smscrn .right_right_smscrn {
+    width: 35%;
+  }
+}
+@media (max-width: 768px) {
+  .smscrn_mobile-top-tab {
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(14px);
+  }
+}
+@media (max-width: 700px) {
+  .smscrn_mobile-top-tab {
+    background: transparent;
+    backdrop-filter: blur(0px);
+  }
+  .smscrn_mobile-top-tab .left_smscrn {
+    display: none;
+  }
+  .smscrn_mobile-top-tab .right_smscrn {
+    width: 100%;
+    border-radius: 0px;
+  }
+}
+
+@media (max-width: 600px) {
+  .smscrn_mobile-top-tab {
+    position: relative;
+    height: 9%;
+  }
+  .smscrn_mobile-top-tab .right_smscrn {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--off-white);
+  }
+  .right_right_smscrn .icon.not_h_mobile {
+    display: none;
+  }
+}
+@media (max-width: 456px) {
+  .smscrn_mobile-top-tab {
+  }
+  .smscrn_mobile-top-tab .right_smscrn {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .right_smscrn .icon:hover {
+    background: var(--off-dark);
+  }
+}

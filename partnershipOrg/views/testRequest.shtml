@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Receipt Screenshot Capture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #f4f4f4;
+        padding: 20px;
+      }
+      #receipt {
+        width: 350px;
+        background-color: white;
+        border: 2px solid #333;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      .receipt-header {
+        text-align: center;
+        border-bottom: 1px dashed #666;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+      .receipt-items {
+        margin-bottom: 15px;
+      }
+      .receipt-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        border-bottom: 1px dotted #ccc;
+      }
+      .receipt-total {
+        font-weight: bold;
+        border-top: 1px dashed #666;
+        padding-top: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .button-container {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      button {
+        padding: 10px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="receipt">
+      <div class="receipt-header">
+        <h2>Gourmet Cafe</h2>
+        <p>123 Main Street, Anytown</p>
+        <p>Receipt #12345</p>
+      </div>
+      <div class="receipt-items">
+        <div class="receipt-item">
+          <span>Espresso</span>
+          <span>$3.50</span>
+        </div>
+        <div class="receipt-item">
+          <span>Croissant</span>
+          <span>$4.25</span>
+        </div>
+        <div class="receipt-item">
+          <span>Mineral Water</span>
+          <span>$2.00</span>
+        </div>
+      </div>
+      <div class="receipt-total">
+        <span>Total</span>
+        <span>$9.75</span>
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button onclick="captureScreenshot()">Method 1: Screenshot API</button>
+      <button onclick="captureClipboardScreenshot()">
+        Method 2: Clipboard API
+      </button>
+      <button onclick="captureAndShare()">Method 3: Web Share + Canvas</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+      // Method 1: Browser Screenshot API
+      async function captureScreenshot() {
+        try {
+          // Request screen capture of a specific element
+          const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: {
+              displaySurface: "browser",
+            },
+          });
+
+          const track = stream.getVideoTracks()[0];
+          const imageCapture = new ImageCapture(track);
+          const bitmap = await imageCapture.grabFrame();
+
+          // Create canvas and draw the bitmap
+          const canvas = document.createElement("canvas");
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(bitmap, 0, 0);
+
+          // Share or download
+          canvas.toBlob((blob) => {
+            if (navigator.share) {
+              navigator.share({
+                files: [new File([blob], "receipt.png", { type: "image/png" })],
+              });
+            } else {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "receipt.png";
+              a.click();
+            }
+          });
+
+          // Stop the stream
+          track.stop();
+        } catch (err) {
+          console.error("Screenshot capture failed:", err);
+          document.getElementById("output").textContent =
+            "Screenshot API failed: " + err.message;
+        }
+      }
+
+      // Method 2: Clipboard API Screenshot
+      async function captureClipboardScreenshot() {
+        try {
+          const receipt = document.getElementById("receipt");
+
+          // Create canvas matching element
+          const canvas = document.createElement("canvas");
+          canvas.width = receipt.offsetWidth * 2;
+          canvas.height = receipt.offsetHeight * 2;
+          const ctx = canvas.getContext("2d");
+
+          // Render element to canvas
+          ctx.scale(2, 2);
+          ctx.drawWindow(
+            window,
+            receipt.offsetLeft,
+            receipt.offsetTop,
+            receipt.offsetWidth,
+            receipt.offsetHeight,
+            "rgb(255,255,255)"
+          );
+
+          // Convert to blob
+          const blob = await new Promise((resolve) => {
+            canvas.toBlob((blob) => resolve(blob), "image/png");
+          });
+
+          // Write to clipboard
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "image/png": blob,
+            }),
+          ]);
+
+          alert("Screenshot copied to clipboard!");
+        } catch (err) {
+          console.error("Clipboard screenshot failed:", err);
+          document.getElementById("output").textContent =
+            "Clipboard capture failed: " + err.message;
+        }
+      }
+
+      // Method 3: Web Share API + Canvas Trick
+      function captureAndShare() {
+        const receipt = document.getElementById("receipt");
+
+        // Create high-resolution canvas
+        const canvas = document.createElement("canvas");
+        canvas.width = receipt.offsetWidth * 3;
+        canvas.height = receipt.offsetHeight * 3;
+        const ctx = canvas.getContext("2d");
+
+        // Render complex scaling trick
+        ctx.scale(3, 3);
+        ctx.drawWindow(
+          window,
+          receipt.offsetLeft,
+          receipt.offsetTop,
+          receipt.offsetWidth,
+          receipt.offsetHeight,
+          "rgb(255,255,255)"
+        );
+
+        // Convert to shareable blob
+        canvas.toBlob((blob) => {
+          if (navigator.share) {
+            navigator.share({
+              title: "Receipt Screenshot",
+              files: [new File([blob], "receipt.png", { type: "image/png" })],
+            });
+          } else {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "receipt.png";
+            a.click();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

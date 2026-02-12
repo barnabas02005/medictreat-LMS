@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | Staff Dashboard</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/cards.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/cards.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+    <link rel="preload" href="../assets/css/tab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/tab.css" />
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      async function checkUserAuthen() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+          if (!userManager.isRoleExisting()) {
+            window.location.href = `../views/assignRole.html?reason=Noroleassigned`;
+          }
+        }
+      }
+
+      const isFetched = await userManager.fetchUserData();
+
+      if (!isFetched) {
+        window.location.href = `../views/signin.html`;
+        console.log("Failed to fetch user data.");
+      }
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        userManager.logout();
+      });
+
+      setInterval(() => {
+        checkUserAuthen();
+      }, 3000);
+    </script>
+  </head>
+
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac">
+          <!--- GOD IS GOOD ALL THE TIME, I CHOOSE RIGHTEOUSNESS-->
+          <section id="three">
+            <div class="section_details">
+              <div class="head">
+                <span>📋 Staff Account Management</span>
+              </div>
+              <div class="description">
+                <span>Test Orders – Manage and Process Patient Requests</span>
+              </div>
+            </div>
+            <div class="list-view test">
+              <div class="title">
+                <span>Account</span>
+              </div>
+
+              <div
+                class="all-listings"
+                allow-data-size
+                id="appointmentReviewList"
+                data-source="../api/dataQuery.php"
+                data-query='{
+                "queryBuilder": {
+                  "table": {"name": "member", "dbKey": "staff"},
+                  "select": ["*"]
+                }
+              }'>
+                <div class="listing" clone-element>
+                  <div class="test-view">
+                    <div class="head">
+                      <div
+                        allow-dataset-update
+                        class="avatar avatar_pimg"
+                        data-color="patient_list_gradient_color">
+                        <img
+                          data-if="{{member_profilepicture}} === null"
+                          src="../assets/img/buildset/default_profile_picture.jpeg">
+                          <img data-else placeholder-data="/medicTlms/global_asset/profilepic/{{member_profilepicture}}" alt="staff Photo" />
+                      </div>
+                      <div class="patient_name staff_name">
+                        <span placeholder-data>{{member_fullname}}</span>
+                      </div>
+                      <div class="book_id"
+                        data-if="{{member_displayname}} !== ''">
+                        <span placeholder-data>@{{member_displayname}}</span>
+                      </div>
+                    </div>
+                    <div class="children test-list-children">
+                      <!-- Fetch all staff roles for this member first -->
+                      <div class="member-roles"
+                        style="width: 100%;height: fit-content;">
+                        <!-- Now fetch and display all lab sections -->
+                        <div class="test-it-list"
+                          data-source="../api/dataQuery.php"
+                          data-query='{
+                          "queryBuilder": {
+                            "table": {"name": "laboratory_section", "dbKey": "comp"},
+                            "select": ["*"]
+                          }
+                        }'>
+                          <div class="test-it-title">
+                            <span>Account Role</span>
+                          </div>
+                          <div class="test-it-body column">
+                            <!-- For each lab section, create a button -->
+                            <div class="role-button-container" clone-element>
+                              <div
+                                class="action-button mark-complete"
+                                data-source="../api/dataQuery.php"
+                                data-query='{
+                                "queryBuilder": {
+                                  "table": {"name": "staff_role", "dbKey": "staff"},
+                                  "select": ["COUNT(*) as role_count"],
+                                  "where": [
+                                    {"field": "staff_role.staff_id", "operator": "=", "value": "{{member_id}}"},
+                                    {"field": "staff_role.role_id", "operator": "=", "value": "{{laboratory_section_id}}"}
+                                  ]
+                                }
+                              }'>
+                                <!-- Assigned button -->
+                                <button
+                                  allow-dataset-update
+                                  style="background: var(--theme-purple);color:var(--bg-white);"
+                                  data-account-id="member_id"
+                                  data-role-id="laboratory_section_id"
+                                  data-role-txt="laboratory_section_section"
+                                  onclick="removeRole(event)"
+                                  type="button"
+                                  placeholder-data
+                                  data-if="{{role_count}} > 0">
+                                  Remove from {{laboratory_section_section}}
+                                </button>
+
+                                <!-- Non-assigned button -->
+                                <button
+                                  allow-dataset-update
+                                  data-account-id="member_id"
+                                  data-role-id="laboratory_section_id"
+                                  data-role-txt="laboratory_section_section"
+                                  onclick="assignRole(event)"
+                                  type="button"
+                                  placeholder-data
+                                  data-else>
+                                  Assign to {{laboratory_section_section}}
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Disable account section -->
+                      <div class="test-it-list">
+                        <div class="test-it-title">
+                          <span>Disable Account</span>
+                        </div>
+                        <div class="test-it-body">
+                          <div class="action-button mark-complete">
+                            <button
+                              allow-dataset-update
+                              data-account-id="member_id"
+                              data-role-id="laboratory_section_id"
+                              style=" background: grey;"
+                              onclick="approveTestRequest(event, 8)"
+                              type="button"
+                              placeholder-data>Disable</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Delete account section -->
+                      <div class="test-it-list">
+                        <div class="test-it-title">
+                          <span>Delete Account</span>
+                        </div>
+                        <div class="test-it-body">
+                          <div class="action-button mark-complete">
+                            <button
+                              allow-dataset-update
+                              data-book-id="booked_test_id"
+                              style="background: red;"
+                              onclick="approveTestRequest(event, 8)"
+                              type="button"
+                              placeholder-data>Immediate Delete</button>
+                          </div>
+                          <div class="action-button mark-complete">
+                            <button
+                              allow-dataset-update
+                              data-book-id="booked_test_id"
+                              style="background: crimson;"
+                              onclick="approveTestRequest(event, 8)"
+                              type="button"
+                              placeholder-data>Scheduled Delete</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- REAL MODALS starts -->
+        <!--#include virtual="../includes/realmodals.html" -->
+        <!-- REAL MODALS ends -->
+
+        <!--#include virtual="../includes/rightpane.html" -->
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomtab.html" -->
+    <!--#include virtual="../includes/bottomsheet.html" -->
+
+    <!--#include virtual="../includes/footer.html" -->
+    <script defer>
+      const modalConfig = [
+        {
+          menuOpen: document.getElementById("sideBarOpen"),
+          menuClose: document.getElementById("sideBarClose"),
+          modal: document.getElementById("sideBar"),
+          shiftBodyClasses: [
+            "page_actual_content",
+            "smscrn_mobile-top-tab",
+            "bottom-tab",
+          ],
+          position: "sides_lf_T_rt",
+          modalId: "sideBar",
+        },
+        {
+          menuOpen: document.getElementById("rightSideBarOpen"),
+          menuClose: document.getElementById("rightSideBarClose"),
+          modal: document.getElementById("rightSideBar"),
+          shiftBodyClasses: ["left_page_ac"],
+          position: "sides_rt_T_lf",
+          modalId: "rightSideBar",
+        },
+        {
+          menuOpen: document.getElementById("newEntries"),
+          menuClose: document.getElementById("bottomSheetClose"),
+          modal: document.getElementById("bottomSheet"),
+          shiftBodyClasses: ["bottom-tab"],
+          position: "sides_rt_T_lf",
+          modalId: "newEntries",
+        },
+      ];
+    </script>
+    <script src="../assets/js/populate.js"></script>
+    <script src="../assets/js/updateTestStatus.js"></script>
+    <script src="../assets/js/updateAccountRole.js"></script>
+    <script src="../assets/js/multi_step_form.js" defer></script>
+    <script>
+      document.addEventListener("dbDataReady", () => {
+        document.querySelectorAll(".avatar_pimg").forEach((el) => {
+          el.style.background = el.dataset.color;
+        });
+      });
+    </script>
+    <script defer>
+      setTimeout(() => {
+        // validateForm();
+      }, 5000);
+    </script>
+    <script>
+      const allListings = document.querySelector(".all-listings");
+      document.addEventListener("click", function(event) {
+        // console.log("Event Target: ", event.target);
+        let listingElement = event.target;
+        if(listingElement.classList.contains("listing")) {
+          // console.log("? ", listingElement);
+          openLisiting(listingElement);
+        }
+      });
+
+
+      function openLisiting(list) {
+        let listChildren  = list.querySelector(".children");
+        // document.querySelectorAll(".children").forEach(list=>{list.classList.remove("show")});
+        listChildren.classList.toggle("show");
+      }
+      // function closeListing(list) {
+      //   let listChildren  = list.querySelector(".children");
+      //   listChildren.style.display = "";
+      // }
+    </script>
+  </body>
+</html>

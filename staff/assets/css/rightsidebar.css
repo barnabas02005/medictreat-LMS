@@ -1,0 +1,381 @@
+/* RIGHT SECTION CONTENT */
+.right_page_ac .up_rpa {
+  height: auto;
+  width: 100%;
+  /* background: green; */
+}
+.up_rpa .input-box {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.up_rpa .input-box .iconvg {
+  padding: 0.9rem;
+  width: 10px;
+  /* background: var(--off-white); */
+  border-radius: 50%;
+  position: absolute;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.up_rpa .input-box input {
+  width: 100%;
+  padding: 0.7rem 1.2rem 0.7rem 3rem;
+  background: var(--light-search-box);
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  font-family: var(--minor-font);
+  color: var(--svg-icon-light);
+}
+.up_rpa .input-box input::placeholder {
+  color: lightgrey;
+}
+.right_page_ac .body_rpa {
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+}
+.body_rpa .appnt_card {
+  width: 100%;
+  height: auto;
+  padding: 10px 0px 0px;
+  background: var(--bg-white);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--slick-white);
+}
+.appnt_card .head {
+  width: 100%;
+  height: auto;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--slick-white);
+}
+.appnt_card .head span {
+  font-size: 1.04rem;
+  color: var(--text-dark);
+  font-weight: 550;
+}
+.appnt_card .body {
+  width: 100%;
+  height: auto;
+}
+.appnt_card .body ul {
+  width: 100%;
+  height: auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.appnt_card .body ul li {
+  padding: 0.3rem 0.6rem;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--slick-white);
+}
+.appnt_card_body_head {
+  width: auto;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--off-white);
+  padding: 0.2rem 0.6rem;
+  border-radius: 11px;
+}
+.appnt_card_body_head .appncbh_left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.appncbh_left span {
+  width: fit-content;
+  height: auto;
+}
+.appncbh_left span.patient_name {
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+.patient_name.skeleton-loader {
+  padding: 0.4rem 1.8rem;
+}
+.appncbh_left .from_orgnz {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.from_orgnz .from {
+  font-size: 0.8rem;
+  color: var(--completed);
+}
+.from_orgnz .partner_name {
+  color: var(--svg-icon-light);
+  font-size: 0.8rem;
+}
+.partner_name.skeleton-loader {
+  padding: 0.2rem 1.4rem;
+}
+.appnt_card_body_head .appncbh_right {
+  height: auto;
+  width: auto;
+}
+.appncbh_right span {
+  width: fit-content;
+  height: auto;
+  display: flex;
+  background: var(--in-progress);
+  padding: 0.2px 0.4rem;
+  border-radius: 10px;
+  color: var(--theme-black);
+}
+.appncbh_right span.skeleton-loader {
+  padding: 0.4rem 1rem;
+}
+
+.appnt_card_body_body {
+  height: auto;
+  width: auto;
+  /* border: 1px solid var(--bg-dark3-mode); */
+  border-top: none;
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0.6rem 0.8rem;
+}
+.appnt_card_body_body .appnt_card_list-test {
+  /* border-bottom: 1px solid var(--bg-dark3-mode); */
+  background: var(--light-search-box);
+  border-radius: 8px;
+  height: auto;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.appnt_card_list-test .test_name {
+  height: auto;
+  width: auto;
+}
+.appnt_card_list-test .test_name span {
+  font-size: 0.94rem;
+  color: var(--bg-dark-mode);
+}
+.appnt_card_list-test .test_name span.skeleton-loader {
+  padding: 0.4rem 2.4rem;
+}
+
+.appnt_card .body ul li .top,
+.appnt_card .body ul li .bottom {
+  height: auto;
+  width: auto;
+  padding: 0px 10px;
+}
+.appnt_card .body ul li .top span {
+  font-size: 1rem;
+  color: var(--svg-icon-light);
+}
+.appnt_card .body ul li .top span.skeleton-loader {
+  padding: 0.5rem 2.8rem;
+}
+.appnt_card .body ul li .top .test {
+  color: var(--theme-red);
+}
+.appnt_card .body ul li .bottom {
+  font-size: 0.7rem;
+  color: var(--text-light2);
+}
+.appnt_card .body ul li .actions {
+  width: 100%;
+  padding: 0.4rem 0rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.appnt_card .body ul li .actions .btn {
+  width: 100%;
+  height: auto;
+}
+.appnt_card .body ul li .actions .btn button {
+  height: auto;
+  padding: 0.4rem 0.6rem;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--light-search-box);
+  background: var(--bg-white);
+  white-space: normal;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.4s background ease-in;
+  font-size: 0.94rem;
+  color: var(--text-dark);
+}
+.appnt_card .body ul li .actions .btn.approve button:hover {
+  background: var(--completed);
+  border: 1px solid transparent;
+}
+
+.appnt_card .body ul li .actions .btn.decline button:hover {
+  background: var(--bg-black);
+  border: 1px solid transparent;
+}
+.appnt_card .body ul li .actions .btn button span {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--svg-icon-light);
+}
+.appnt_card .body ul li .actions .btn.approve button:hover span {
+  color: var(--bg-white);
+}
+.appnt_card .body ul li .actions .btn.decline button:hover span {
+  color: var(--bg-white);
+}
+.appnt_card .foot {
+  width: 100%;
+  height: auto;
+}
+.appnt_card .foot button {
+  width: 100%;
+  height: auto;
+  padding: 0.8rem 0.6rem;
+  border-radius: 0px 0px 12px 12px;
+  border: none;
+  background: var(--theme-light-gradient);
+  cursor: pointer;
+}
+.appnt_card .foot button span {
+  font-size: 1rem;
+  color: var(--bg-white);
+}
+
+@media (max-width: 1220px) {
+  .appnt_card .body ul li .actions {
+    padding: 4px 7px;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 992px) {
+  .body_rpa .appnt_card {
+    width: 100%;
+    border: 1px solid transparent;
+    gap: 16px;
+  }
+  .right_page_ac .up_rpa {
+    display: none;
+  }
+  .appnt_card .body ul li {
+    /* background: var(--off-white); */
+  }
+  .appnt_card .body ul li .actions {
+    padding: 4px 8px;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .appnt_card .body ul li .actions .btn button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .appnt_card .foot button {
+    background: var(--off-white);
+    border-radius: 0px;
+  }
+  .appnt_card .foot button span {
+    color: var(--svg-icon-light);
+  }
+}
+@media (max-width: 600px) {
+  .appnt_card .body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .appnt_card .body ul {
+    width: 350px;
+    align-items: center;
+  }
+  .appnt_card .body ul li {
+    width: 100%;
+  }
+  .appnt_card_body_body .appnt_card_list-test {
+    padding: 0.8rem 0.8rem;
+  }
+}
+@media (max-width: 450px) {
+  .appnt_card .body ul {
+    width: 350px;
+    align-items: center;
+  }
+  .appnt_card .body ul li {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .appnt_card .body ul {
+    width: 320px;
+    align-items: center;
+  }
+  .appnt_card .body ul li {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .up_rpa .input-box input {
+    background: var(--dark-search-box);
+  }
+  .body_rpa .appnt_card {
+    background: var(--bg-dark2-mode);
+    /* background: transparent; */
+    border: 1px solid var(--slick-dark);
+  }
+
+  .appnt_card_body_head {
+    background: var(--slick-dark);
+  }
+  .appncbh_left span.patient_name {
+    color: var(--bg-white);
+  }
+  .appnt_card_body_body .appnt_card_list-test {
+    background: var(--slick-dark);
+  }
+  .appnt_card_list-test .test_name span {
+    color: var(--off-white);
+  }
+  .appnt_card .body ul li .actions .btn button {
+    border: 1px solid var(--off-white);
+    background: var(--slick-white);
+    color: var(--bg-white);
+  }
+
+  /* old appnt style below here */
+  .appnt_card .head {
+    border-bottom: 1px solid var(--slick-dark);
+  }
+  .appnt_card .body ul li {
+    border-bottom: 1px solid var(--slick-dark);
+    /* background: var(--bg-dark3-mode); */
+    background: transparent;
+  }
+  .appnt_card .body ul li .actions .btn button {
+    border: 1px solid var(--off-dark);
+    background: var(--bg-dark3-mode);
+  }
+}

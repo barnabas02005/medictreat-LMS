@@ -1,0 +1,122 @@
+.tabHere {
+  gap: 4px;
+}
+.form-step .tabHere {
+  gap: 4px;
+}
+.tabs {
+  width: 100%;
+  height: auto;
+  background: var(--slick-white);
+  overflow-x: auto;
+  scrollbar-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  scroll-behavior: smooth;
+  opacity: 0;
+  animation: slide-up 0.2s ease-in-out forwards;
+  animation-delay: var(--delay);
+  padding: 0.4rem;
+  border-radius: 22px 0px 0px 22px;
+}
+.tabs .tab {
+  width: auto;
+  max-width: 140px;
+  height: auto;
+  padding: 0.6rem 1rem;
+  border-radius: 18px;
+  border: none;
+  outline: none;
+  background: var(--off-white);
+  /* border: 1px solid var(--text-light2); */
+  color: var(--text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 1;
+}
+.tabs .tab.active {
+  background: var(--theme-light-gradient);
+  color: var(--bg-white);
+}
+.tab-search {
+  width: 100%;
+  height: auto;
+  padding: 0.7rem 0.8rem;
+  background: var(--slick-white);
+  border: 1px solid var(--light-search-box);
+  border-radius: 16px;
+  outline: none;
+  color: var(--text-light);
+  font-family: var(--minor-font);
+  font-size: 0.84rem;
+  animation: slide-up 0.2s ease-in-out forwards;
+  margin: 16px auto;
+  opacity: 0;
+}
+
+/* Test List */
+.tab-list {
+  display: none !important;
+}
+
+.tab-list.active {
+  display: block !important;
+}
+
+@media (min-width: 456px) {
+}
+@media (min-width: 600px) {
+}
+@media (min-width: 668px) {
+}
+@media (min-width: 700px) {
+  .tabHere.standalone {
+    width: fit-content;
+    min-width: 350px;
+  }
+}
+@media (min-width: 768px) {
+  .tabHere.standalone {
+    width: fit-content;
+    min-width: 550px;
+  }
+}
+@media (min-width: 800px) {
+}
+@media (min-width: 868px) {
+}
+@media (min-width: 900px) {
+}
+@media (min-width: 992px) {
+}
+
+@media (min-width: 1024px) {
+}
+@media (min-width: 1280px) {
+}
+@media (min-width: 1356px) {
+}
+
+@media (prefers-color-scheme: dark) {
+  .tabs {
+    background: var(--bg-dark-mode);
+  }
+  .tabs .tab {
+    background: var(--dark2);
+  }
+  .tab-search {
+    background: var(--slick-dark);
+    border: none;
+  }
+
+  @media (min-width: 992px) {
+    .tab-search {
+      background: var(--bg-dark-mode);
+    }
+  }
+}

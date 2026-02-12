@@ -1,0 +1,637 @@
+.container {
+  height: 100%;
+  width: 100%;
+  padding: 0.6rem 0.6rem;
+}
+
+.left_section {
+  display: none;
+}
+
+/* {
+  background: linear-gradient(to right, transparent 40%, var(--bg-black) 100%), url(../assets/img/3d-rendering-dark-earth-space.jpg);
+  height: 100%;
+  width: 70%;
+  background-size: cover;
+} */
+
+.left_section,
+.right_section {
+  height: auto;
+  width: 100%;
+  /* background-color: yellow; */
+}
+
+.right_section header {
+  display: flex;
+  width: 100%;
+  height: auto;
+  padding: 0.8rem 0.8rem;
+}
+
+.right_section header .left {
+  height: auto;
+  width: 40%;
+}
+
+.webApp_icon {
+  height: auto;
+  padding: 20px;
+  width: 10px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* background-color: var(--off-white); */
+  border-radius: 10px;
+  opacity: 0;
+  animation: slide-down 0.5s ease-in-out forwards;
+  animation-delay: 0.4s;
+}
+.webApp_icon img {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+
+.webApp_icon svg {
+  position: absolute;
+  height: 180px;
+  width: 180px;
+}
+
+.right_section main {
+  /* background-color: blue; */
+  width: 100%;
+  padding: 2rem 0.4rem;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.main .form_steps {
+  width: 100%;
+  height: auto;
+}
+.form_steps form {
+  width: 100%;
+  height: auto;
+}
+
+.form_steps form .major_text {
+  width: auto;
+  height: auto;
+  animation: slide-down 0.2s ease-in-out forwards;
+  animation-delay: var(--delay);
+}
+.major_text span {
+  font-family: var(--major-font);
+  font-size: 2.4rem;
+  font-weight: 550;
+  color: var(--theme-purple);
+}
+
+.form_steps .form-step {
+  width: 100%;
+  height: auto;
+  display: none;
+  flex-direction: column;
+  /* background-color: blue; */
+  gap: 16px;
+}
+
+.form_steps .form-step.active {
+  display: flex;
+}
+
+.form_steps .major_text,
+.form-step .tagline_txt {
+  opacity: 0;
+}
+
+.form-step .tagline_txt {
+  height: auto;
+  width: auto;
+  padding: 20px 0px 25px;
+  animation: slide-down 0.2s ease-in-out forwards;
+  animation-delay: var(--delay);
+}
+.tagline_txt span {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+.form-step .input-boxes {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.input-boxes .input_box {
+  width: 100%;
+  height: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  animation: slide-up 0.2s ease-in-out forwards;
+  animation-delay: var(--delay);
+}
+.input_box input {
+  width: 100%;
+  height: auto;
+  padding: 1rem 1rem;
+  border: 1px solid var(--off-white);
+  border-radius: 10px;
+  background-color: var(--bg-white);
+  outline: none;
+  font-size: 0.96rem;
+  transition: border 0.8s ease-in;
+  caret-color: var(--theme-blue);
+}
+.input_box input:focus {
+  border: 1px solid var(--theme-blue);
+}
+
+/* Change Autocomplete styles in Chrome*/
+.input_box input:-webkit-autofill,
+.input_box input:-webkit-autofill:hover,
+.input_box input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-light);
+  background: var(--bg-white);
+  transition: background-color 5000s ease-in-out 0s;
+  color: var(--text-dark);
+}
+
+.input_box .icon.eye {
+  height: 90%;
+  width: 50px;
+  /* background: var(--off-white); */
+  border-radius: 10px;
+  position: absolute;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon.eye svg {
+  height: 65%;
+  width: 65%;
+  stroke: #dbdbdb;
+}
+
+.input_box button {
+  width: 100%;
+  padding: 1rem 1rem;
+  border: none;
+  background: var(--theme-purple);
+  border-radius: 0.8rem;
+  color: var(--off-white);
+  font-size: 1.1rem;
+  font-weight: 450;
+  /* font-family: var(--major-font); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.input_box.disabled button {
+  background: var(--off-white);
+  color: var(--text-light2);
+}
+
+.upload_profile_picture {
+  width: 100%;
+  height: auto;
+  padding: 1rem 1rem;
+  background: var(--theme-purple);
+  color: var(--bg-white);
+  border-radius: 22px;
+  outline: none;
+  font-size: 0.96rem;
+  transition: border 0.8s ease-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.skipFn {
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--off-white);
+  /* border-top: 1px solid var(--dark2); */
+}
+
+.skipFn button {
+  background-color: var(--off-white);
+  /* background-color: var(--dark); */
+  color: var(--text-light);
+  /* color: var(--text-light2); */
+}
+
+.input-boxes .aldupload {
+  display: none;
+}
+.input-boxes .aldupload.active {
+  display: flex;
+}
+
+.avatar_coverage {
+  padding: 80px;
+  width: 10px;
+  background: var(--dark);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.upload_profile_picture.change {
+  position: absolute;
+  padding: 0.42rem 0.62rem;
+  bottom: -12px;
+  background: var(--theme-black);
+  cursor: pointer;
+}
+
+.avatar_coverage img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.form_indication_slider {
+  width: 100%;
+  height: auto;
+  /* background: lightgreen; */
+  display: flex;
+  margin-top: 48px;
+  justify-content: flex-start;
+  align-items: center;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  padding-left: 100px;
+  scroll-padding: 100px;
+  gap: 16px;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  flex-wrap: nowrap;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 0% 20%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, #000 20% 80%, transparent);
+  opacity: 0;
+  animation: slide-up 1.7s ease-in forwards;
+}
+.form_indication_slider .form-indicator {
+  padding: 0.4rem 1rem;
+  width: auto;
+  background: rgba(239, 239, 239, 0.6);
+  /* border: 1px solid var(--text-light2); */
+  border-radius: 22px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.form-indicator.active {
+  background: var(--theme-purple);
+  color: var(--off-white);
+}
+
+.foot_section {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* background: red; */
+}
+
+.or_auth {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.or_auth .bar {
+  padding: 0.06rem;
+  height: auto;
+  width: 140px;
+  background: var(--off-white);
+}
+.or_auth .txt {
+  font-size: 0.92rem;
+  font-weight: 400;
+  font-family: var(--major-font);
+  color: var(--text-light);
+}
+
+.foot_section .to_login {
+  height: auto;
+  width: auto;
+}
+.to_login span {
+  color: var(--text-light2);
+  font-weight: 400;
+}
+.to_login .to-log-action {
+  color: var(--theme-purple);
+}
+
+/* Animations */
+@keyframes slide-down {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 456px) {
+  body {
+    /* background-color: orange; */
+  }
+  .container {
+    padding: 0.9rem 3rem;
+  }
+  .input_box input {
+    padding: 1.3rem 1.3rem;
+  }
+}
+
+@media (min-width: 600px) {
+  body {
+    /* background-color: green; */
+  }
+  .container {
+    padding: 0.9rem 5rem;
+  }
+  .right_section main {
+    padding: 1.2rem 2rem;
+  }
+  .input_box input {
+    padding: 1.1rem 1.1rem;
+  }
+}
+
+@media (min-width: 700px) {
+  body {
+    /* background-color: yellow; */
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem 7.2rem;
+  }
+  .right_section main {
+    padding: 1.2rem 2rem;
+  }
+}
+@media (min-width: 768px) {
+  body {
+    background-color: indigo;
+  }
+  .container {
+    padding: 0.6rem 0.6rem;
+  }
+  .right_section {
+    width: 450px;
+  }
+  .right_section main {
+    padding: 0.8rem 0.8rem;
+  }
+
+  .major_text span {
+    font-size: 3.2rem;
+  }
+  .form_steps form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+@media (min-width: 992px) {
+  body {
+    background-color: maroon;
+  }
+  .container {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    padding: 0px;
+    overflow: hidden;
+    /* background-color: var(--bg-black); */
+  }
+  .left_section {
+    display: flex;
+    height: 100%;
+    background-size: cover;
+    width: calc(100% - 450px);
+    overflow: hidden;
+    /* background: linear-gradient(to right, transparent 40%, var(--bg-black) 100%),
+      url(../img/background/portrait-3d-doctors-hospital-attire.jpg) center center; */
+    /* ATTRIBUTION */
+    /* Ai galaxy image: <a href="https://www.freepik.com/free-ai-image/3d-rendering-dark-earth-space_94940688.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/beautiful-photorealistic-moon_94945604.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/stunning-polynesian-landscape_405232358.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/portrait-3d-male-doctor_133759379.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/work-team-digital-art_196612382.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/top-view-heart-shape-forest_72618300.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/portrait-3d-doctors-hospital-attire_133759747.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/human-fetus-prenatal-development-stage-womb_236207539.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/human-blood-globulins_97747193.htm">Image by frimufilms on Freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/3d-portrait-lab-researcher_66108276.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/human-fetus-prenatal-development-stage-womb_236208200.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/world-health-day-celebration-with-healthy-food_138543106.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/healthy-lifestyle-running-outdoors_355386965.htm">Image by freepik</a> */
+    /* <a href="https://www.freepik.com/free-ai-image/fantasy-computer-workplace-illustration_85469892.htm">Image by vector_corp on Freepik</a> */
+  }
+  .right_section {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    gap: 40px;
+    /* background: var(--bg-black); */
+    background: var(--bg-white);
+    /* border-radius: 0px 10px 10px 0px; */
+    overflow-y: auto;
+  }
+  .right_section main {
+    padding: 0.8rem 1.8rem;
+  }
+  .major_text span {
+    font-size: 2.7rem;
+  }
+}
+@media (min-width: 1024px) {
+  body {
+    /* background-color: wheat; */
+  }
+  .left_section {
+    width: calc(100% - 480px);
+  }
+  .right_section {
+    gap: 30px;
+    width: 480px;
+  }
+  .right_section main {
+    padding: 0.8rem 2.8rem;
+  }
+}
+@media (min-width: 1280px) {
+  body {
+    /* background-color: fuchsia; */
+  }
+  .left_section {
+    width: calc(100% - 550px);
+  }
+  .right_section {
+    /* justify-content: center; */
+    gap: 20px;
+    width: 550px;
+    padding: 0.8rem 2.8rem;
+  }
+  .right_section main {
+    padding: 0.8rem 1.8rem;
+  }
+}
+@media (min-width: 1356px) {
+  body {
+    /* background-color: sandybrown; */
+  }
+  .left_section {
+    width: calc(100% - 600px);
+  }
+  .right_section {
+    width: 600px;
+    padding: 0.8rem 3.8rem;
+  }
+  .right_section main {
+    padding: 0.8rem 2.2rem;
+  }
+}
+
+@media (min-width: 1756px) {
+  body {
+    /* background-color: lawngreen; */
+    padding: 1rem 4rem;
+  }
+  .left_section {
+    border-radius: 20px 0px 0px 20px;
+  }
+  .right_section {
+    border-radius: 0px 20px 20px 0px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --off-white: #333333;
+  }
+  body {
+    /* background: url(../img/3d-rendering-dark-earth-space.jpg) no-repeat center
+      center; */
+    /* background-size: cover; */
+    background-color: #111;
+    color: var(--text-light);
+  }
+
+  .container {
+    background: linear-gradient(
+      165deg,
+      rgba(0, 0, 0, 0.3) 40%,
+      var(--bg-black) 80%
+    );
+  }
+
+  .major_text span {
+    color: var(--bg-white);
+  }
+  .input_box input {
+    background: var(--dark);
+    border: 1px solid var(--dark2);
+    color: var(--bg-white);
+  }
+  /* Change Autocomplete styles in Chrome*/
+  .input_box input:-webkit-autofill,
+  .input_box input:-webkit-autofill:hover,
+  .input_box input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    background: var(--dark);
+  }
+  .icon.eye svg {
+    stroke: var(--off-white);
+  }
+  .input_box button {
+    color: var(--bg-white);
+  }
+  .input_box.disabled button {
+    background: var(--theme-black);
+    color: var(--off-white);
+  }
+  .skipFn {
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--dark2);
+  }
+
+  .skipFn button {
+    background-color: var(--dark);
+    color: var(--text-light2);
+  }
+  .form_indication_slider .form-indicator {
+    background: var(--theme-black);
+    border: 1px solid var(--dark2);
+  }
+  .form-indicator.active {
+    background: var(--theme-purple);
+    color: var(--text-light2);
+  }
+
+  @media (min-width: 992px) {
+    .right_section {
+      background: linear-gradient(
+        to right,
+        var(--bg-black),
+        var(--theme-black)
+      );
+    }
+  }
+}

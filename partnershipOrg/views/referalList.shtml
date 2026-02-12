@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | Staff Dashboard</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+    <link rel="preload" href="../assets/css/cards.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/cards.css" />
+
+    <!-- Not needed always -->
+
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      document.addEventListener("DOMContentLoaded", () => {
+        window.partnerUserId = userManager.getUser().id;
+        document.dispatchEvent(new Event("userReady"));
+      });
+      async function checkUserAuthen() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+          console.log("Roles: ", userManager.getRoles());
+        }
+      }
+
+      const isFetched = await userManager.fetchUserData();
+
+      if (!isFetched) {
+        window.location.href = `../views/signin.html`;
+        console.log("Failed to fetch user data.");
+      }
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        userManager.logout();
+      });
+
+      setInterval(() => {
+        checkUserAuthen();
+      }, 300000);
+    </script>
+  </head>
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac">
+          <section id="three">
+            
+          </section>
+
+          <!-- <div id="card-view">
+              <div class="template skeleton-loader card">
+                <h3 data-field="patient_list_fullname">
+                  Loading Patient name...
+                </h3>
+                <p data-field="booked_test_test_book_id">Loading book id...</p>
+                <p data-field="test_list_test_name">Loading test name...</p>
+                <p data-field="patient_list_gender">Loading patient name...</p>
+                <p data-field="test_list_status">Loading test status...</p>
+                <button class="action-btn">Save / Delete</button>
+              </div>
+            </div> -->
+        </div>
+
+        <!-- REAL MODALS starts -->
+        <!--#include virtual="../includes/realmodals.html" -->
+        <!-- REAL MODALS ends -->
+
+        <!--#include virtual="../includes/rightpane.html" -->
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomsheet.html" -->
+    <!--#include virtual="../includes/bottomtab.html" -->
+
+    <!--#include virtual="../includes/footer.html" -->
+    <script defer>
+      const modalConfig = [
+        {
+          menuOpen: document.getElementById("sideBarOpen"),
+          menuClose: document.getElementById("sideBarClose"),
+          modal: document.getElementById("sideBar"),
+          shiftBodyClasses: [
+            "page_actual_content",
+            "smscrn_mobile-top-tab",
+            "bottom-tab",
+          ],
+          position: "sides_lf_T_rt",
+          modalId: "sideBar",
+        },
+        {
+          menuOpen: document.getElementById("rightSideBarOpen"),
+          menuClose: document.getElementById("rightSideBar"),
+          modal: document.getElementById("rightSideBar"),
+          shiftBodyClasses: ["left_page_ac"],
+          position: "sides_rt_T_lf",
+          modalId: "rightSideBar",
+        },
+        {
+          menuOpen: document.getElementById("newEntries"),
+          menuClose: document.getElementById("bottomSheetClose"),
+          modal: document.getElementById("bottomSheet"),
+          shiftBodyClasses: ["bottom-tab"],
+          position: "sides_rt_T_lf",
+          modalId: "newEntries",
+        },
+      ];
+    </script>
+    <script src="../assets/js/populate.js"></script>
+    <script defer>
+      // To load data without any query parameters:
+
+      document.addEventListener("userReady", () => {
+        const fetch_referal_details_whereClause = {
+          "booked_test.refer_id": {
+            operator: "=",
+            value: `${window.partnerUserId}`,
+          },
+          // "booked_test.id": {
+          //   operator: ">=",
+          //   value: "4",
+          // },
+        };
+
+        populateData("../phpHelper/fetch_referal.php", "card-view", {
+          where: fetch_referal_details_whereClause,
+        });
+      });
+    </script>
+  </body>
+</html>

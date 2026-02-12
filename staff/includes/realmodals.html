@@ -1,0 +1,51 @@
+<div class="all-real-modals">
+  <div
+    class="real-modal search_modal close-rl-modal"
+    id="searchModal"
+    modal-content-link="../realModal/search.shtml"
+    urgent></div>
+  <div
+    class="real-modal create_test_type centralize close-rl-modal"
+    id="createTestType"
+    modal-content-link="../realModal/create_test_type.shtml"
+    head='["../assets/css/form.css"]'
+    endBody='["../assets/js/multi_step_form.js"]'
+    data-source="../api/dataQuery.php"
+    data-query='{
+      "queryBuilder": {
+          "table": {"name": "laboratory_section", "dbKey": "comp"},
+          "select": ["*"],
+          "where": [
+              {"field": "laboratory_section.status", "operator": "=", "value": "1"},
+              {"field": "laboratory_section.section", "operator": "!=", "value": "Admin"},
+              {"field": "laboratory_section.section", "operator": "!=", "value": "Reception"}
+          ]
+      }
+   }'></div>
+  <div
+    class="real-modal add_new_test close-rl-modal"
+    id="addNewTest"
+    modal-content-link="../realModal/add_new_test.shtml"
+    head='["../assets/css/form.css"]'
+    endBody='["../assets/js/multi_step_form.js"]'
+    data-source="../api/dataQuery.php"
+    data-query='{
+      "queryBuilder": {
+          "table": {"name": "test_type", "dbKey": "comp"},
+          "select": ["*"],
+          "where": [
+              {"field": "test_type.status", "operator": "=", "value": "1"}
+          ]
+      }
+   }'></div>
+  <div
+    class="real-modal manage_test close-rl-modal"
+    id="manageTest"
+    modal-content-link="../realModal/manage_test.shtml"
+    head='["../assets/css/form.css"]'
+    endBody='["../assets/js/multi_step_form.js"]'></div>
+  <div
+    class="real-modal page-still-in-construction centralize close-rl-modal"
+    id="pageConstrcution"
+    modal-content-link="../realModal/page_in_construction.shtml"></div>
+</div>

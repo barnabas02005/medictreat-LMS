@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medic Treat | New Entries</title>
+    <link
+      rel="icon"
+      href="../../global_asset/img/icon/LOGO_page-0001-removebg.svg"
+      type="x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      as="style"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    />
+    <link rel="preload" href="../assets/css/general.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="preload" href="../assets/css/dashboard.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    <link rel="preload" href="../assets/css/sidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="preload" href="../assets/css/rightsidebar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/rightsidebar.css" />
+    <link rel="preload" href="../assets/css/topbar.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/topbar.css" />
+    <link rel="preload" href="../assets/css/bottomtab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomtab.css" />
+    <link rel="preload" href="../assets/css/form.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/form.css" />
+    <link rel="preload" href="../assets/css/bottomsheet.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/bottomsheet.css" />
+    <link rel="preload" href="../assets/css/realmodals.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/realmodals.css" />
+    <link rel="preload" href="../assets/css/tab.css" as="style" />
+    <link rel="stylesheet" href="../assets/css/tab.css" />
+  </head>
+  <body>
+    <div class="allcontent-wrapper">
+      <!--#include virtual="../includes/sidebar.html" -->
+      <!--#include virtual="../includes/toptab.html" -->
+      <div class="page_actual_content shift-body">
+        <div class="left_page_ac form-entries">
+          <div class="chosen_element">
+            <ul>
+              <li>
+                <span class="txt">Blood test</span>
+                <div class="icon_cancel">
+                  <!-- Title: “Close Md SVG Vector”
+                    Author: “krystonschwarzex“— https://www.svgrepo.com/author/krystonschwarze/
+                    Source: “svgrepo.com“— https://www.svgrepo.com/
+                    License: “CC Attribution License”— https://www.svgrepo.com/page/licensing/#CC%20Attribution
+                  -->
+                  <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <g id="Menu / Close_MD">
+                      <path
+                        id="Vector"
+                        d="M18 18L12 12M12 12L6 6M12 12L18 6M12 12L6 18"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </svg>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form_steps" id="formstepParent">
+            <form
+              action=""
+              id="appointmentForm"
+              method="post"
+              autocomplete="off"
+            >
+              <!-- <div class="major_text" style="--delay: 0.3s">
+                <span>Create Appointement</span>
+              </div> -->
+
+              <!-- form steps starts here -->
+              <div
+                class="form-step active"
+                id="form1"
+                data-indication="Select Test"
+                data-step="1"
+              >
+                <div class="tagline_txt" style="--delay: 0.4s">
+                  <span
+                    >🧪 Select Test(s) – Choose the test(s) the patient needs to
+                    undergo.</span
+                  >
+                </div>
+                <div class="input-boxes tabHere">
+                  <div class="tabs" style="--delay: 0.5s" shuffle-data>
+                    <button
+                      class="tab active"
+                      data-category="all"
+                      type="button"
+                    >
+                      📋 All
+                    </button>
+                    <button
+                      class="tab template-item skeleton"
+                      data-source="../api/test_type.php"
+                      data-bind="type"
+                      data-category="type"
+                      type="button"
+                    ></button>
+                  </div>
+
+                  <!-- Search Bar -->
+                  <input
+                    type="text"
+                    class="tab-search"
+                    id="tabSearch"
+                    placeholder="Search for a test..."
+                    style="--delay: 0.5s"
+                  />
+                  <!-- Tab Search Not found -->
+                  <p
+                    id="notFoundMessage"
+                    style="display: none; color: red; text-align: center"
+                  >
+                    No results found.
+                  </p>
+                  <div
+                    class="input_box tab-list template-item"
+                    data-source="../api/test_type.php"
+                    data-category-id="type"
+                    style="--delay: 0.2s"
+                  >
+                    <label
+                      class="custom-checkbox"
+                      data-source="../api/test_list.php"
+                      data-params='{"type_id":"{{id}}"}'
+                    >
+                      <input
+                        id="selected_tests"
+                        type="checkbox"
+                        name="labtest[]"
+                        value="3"
+                        data-mandatory
+                        data-rl-value="test_name"
+                        data-price="price"
+                        data-bind="id"
+                      />
+                      <span class="label-text" data-bind="test_name"></span>
+                    </label>
+                  </div>
+
+                  <div class="input_box" style="--delay: 1.1s"></div>
+                    <button
+                      type="button"
+                      id="tabShowMoreBtn"
+                      class="tab-show-more-btn"
+                    >
+                      Show More
+                    </button>
+                  <div>
+
+                  <div class="input_box" style="--delay: 1.1s">
+                    <button type="button" onclick="nextStep()">Continue</button>
+                  </div>
+                </div>
+              </div>
+              <!-- form steps ends here -->
+              <div
+                class="form_indication_slider"
+                id="formIndicationSlider"
+              ></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--#include virtual="../includes/bottomtab.html" -->
+    <!--#include virtual="../includes/bottomsheet.html" -->
+    <!--#include virtual="../includes/footer.html" -->
+    <script type="module">
+      import userManager from "../utils/userManager.js";
+      async function checkUserAuthen() {
+        const isFetched = await userManager.fetchUserData();
+
+        if (isFetched) {
+          if (!userManager.isRoleExisting()) {
+            window.location.href = `../views/assignRole.html?reason=Noroleassigned`;
+          }
+        } else {
+          console.log("Failed to fetch user data.");
+        }
+      }
+
+      setInterval(() => {
+        checkUserAuthen();
+      }, 300000);
+    </script>
+    <script>
+      let minPasswordChar = 8;
+      let minMobileNumberChar = 11;
+    </script>
+    <script src="../assets/js/multi_step_form.js"></script>
+    <script>
+      const modalConfig = [
+        {
+          menuOpen: document.getElementById("sideBarOpen"),
+          menuClose: document.getElementById("sideBarClose"),
+          modal: document.getElementById("sideBar"),
+          shiftBodyClasses: [
+            "page_actual_content",
+            "smscrn_mobile-top-tab",
+            "bottom-tab",
+          ],
+          position: "sides_lf_T_rt",
+          modalId: "sideBar",
+        },
+        {
+          menuOpen: document.getElementById("rightSideBarOpen"),
+          menuClose: document.getElementById("rightSideBar"),
+          modal: document.getElementById("rightSideBar"),
+          shiftBodyClasses: ["left_page_ac"],
+          position: "sides_rt_T_lf",
+          modalId: "rightSideBar",
+        },
+        {
+          menuOpen: document.getElementById("newEntries"),
+          menuClose: document.getElementById("bottomSheetClose"),
+          modal: document.getElementById("bottomSheet"),
+          shiftBodyClasses: ["bottom-tab"],
+          position: "sides_rt_T_lf",
+          modalId: "newEntries",
+        },
+      ];
+    </script>
+
+    <script src="../assets/js/tabs.js"></script>
+    <script src="../assets/js/paymentHandler.js"></script>
+    <script src="../assets/js/formDataHandler.js"></script>
+    <script src="populateData.js"></script>
+    <script>
+      document.addEventListener("dbDataReady", initializeTabs);
+    </script>
+  </body>
+</html>
